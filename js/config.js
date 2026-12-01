@@ -22,7 +22,7 @@ const IT = (() => {
         "DJI Osmo Pocket 4 Pro"
     ];
 
-    const WHATSAPP = "5491165835895";
+    const WHATSAPP = "5491162817467";
 
     // Imagen de reemplazo (ícono de cámara gris) para productos sin foto
     // o con el link de la imagen roto. Es un SVG embebido: no depende de rutas.

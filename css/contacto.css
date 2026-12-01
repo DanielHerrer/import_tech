@@ -24,20 +24,95 @@ address {
     margin: 1.5em 0;
 }
 
-.info-redes {
-    width: 100%;
+/* Botones de WhatsApp y correo */
+.contacto-card {
+    --color: #9245a1;
     display: flex;
-    gap: 1em;
-    padding: 1em 0 0.5em 0;
+    align-items: center;
+    gap: 0.8em;
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: 0.75em;
+    padding: 0.8em 0.95em;
+    border: 2px solid var(--color);
+    border-radius: 9px;
+    background-color: #fff;
+    color: #222;
+    font-style: normal;
+    text-decoration: none;
+    transition: 0.2s all;
 }
 
-.info-redes a {
-    color: #000;
-    font-size: 2em;
+.card-wpp {
+    --color: #128048;
 }
 
-.info-redes a:hover {
-    color: #7700ff;
+.contacto-card:hover,
+.contacto-card:focus-visible {
+    background-color: var(--color);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.contacto-icono {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background-color: var(--color);
+    color: #fff;
+    font-size: 1.3rem;
+}
+
+.contacto-texto {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.contacto-label {
+    font-size: 0.75rem;
+}
+
+.contacto-dato {
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+/* Instagram y ubicación */
+.info-redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em 1.75em;
+    padding: 0.35em 0 0 0;
+}
+
+.info-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    color: #4d4d4d;
+    font-size: 0.95rem;
+    font-style: normal;
+    text-decoration: none;
+    transition: 0.2s all;
+}
+
+.info-tag i {
+    width: 1.2rem;
+    text-align: center;
+    font-size: 1.2rem;
+    color: #9245a1;
+}
+
+a.info-tag:hover {
+    color: #9245a1;
+    text-decoration: underline;
 }
 
 .div-formulario {
@@ -119,6 +194,20 @@ address {
     .div-info .info {
         margin-bottom: 0.5em;
         font-size: 0.75rem;
+    }
+
+    .contacto-card {
+        padding: 0.7em;
+    }
+
+    .contacto-icono {
+        width: 2.2rem;
+        height: 2.2rem;
+        font-size: 1.05rem;
+    }
+
+    .contacto-dato {
+        font-size: 1rem;
     }
 
     .div-formulario {
