@@ -60,7 +60,7 @@
     <meta name="google-site-verification" content="9tONQyHOdNFWzKTlXMvuUal6cx7jnMgmGxlv-NAbVuA" />
 
     <!-- CSS -->
-    <link rel="stylesheet" href="../css/global.css?v=4" />
+    <link rel="stylesheet" href="../css/global.css?v=6" />
     <link rel="stylesheet" href="../css/detalles.css?v=9" />
 
     <!-- Icons / fonts -->
@@ -95,7 +95,11 @@
             <a class="logo" href="../index.html" aria-label="Import Tech BA - Inicio">
                 <img class="logo-img" src="../img/it_logo.png" alt="Logo de Import Tech BA">
             </a>
-            <nav class="nav-links" role="navigation" aria-label="Navegación principal">
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false"
+                aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="nav-links" id="navLinks" role="navigation" aria-label="Navegación principal">
                 <a class="" href="../index.html">Inicio</a>
                 <a class="" href="productos.html">Productos</a>
                 <a class="" href="contacto.html">Contacto</a>
@@ -374,7 +378,7 @@
 
     <script src="../js/config.js?v=7"></script>
     <script src="../js/detalles.js?v=13"></script>
-    <script src="../js/global.js?v=6"></script>
+    <script src="../js/global.js?v=7"></script>
 </body>
 
 </html>

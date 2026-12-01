@@ -59,7 +59,7 @@
     <meta name="google-site-verification" content="9tONQyHOdNFWzKTlXMvuUal6cx7jnMgmGxlv-NAbVuA" />
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/css/global.css?v=4">
+    <link rel="stylesheet" href="/css/global.css?v=6">
     <link rel="stylesheet" href="/css/index.css?v=10">
 
     <!-- Icons / fonts -->
@@ -105,7 +105,11 @@
             <img class="logo-img" src="./img/it_logo.png" alt="Logo de Import Tech">
             <!-- Import Tech -->
         </a>
-        <nav class="nav-links" role="navigation" aria-label="Menu principal">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false"
+            aria-controls="navLinks">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links" id="navLinks" role="navigation" aria-label="Menu principal">
             <a class="activo" href="index.html" aria-current="page">Inicio</a>
             <a href="./html/productos.html">Productos</a>
             <a href="./html/contacto.html">Contacto</a>
@@ -443,7 +447,7 @@
     </noscript>
 
     <script src="./js/config.js?v=7"></script>
-    <script src="./js/global.js?v=6"></script>
+    <script src="./js/global.js?v=7"></script>
     <script src="./js/index.js?v=11"></script>
 </body>
 

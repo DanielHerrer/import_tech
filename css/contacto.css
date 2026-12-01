@@ -250,6 +250,10 @@ a.info-tag:hover {
 /*-------------------------------------------------------------------------------------------------------------------- */
 /* Estilos para tablets grandes */
 @media (min-width: 768px) and (max-width: 991px) {
+    .contacto-dato {
+        font-size: 1.05rem;
+    }
+
     .div-contacto {
         display: flex;
         justify-content: center;

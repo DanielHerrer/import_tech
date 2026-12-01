@@ -56,8 +56,8 @@
     <meta name="google-site-verification" content="9tONQyHOdNFWzKTlXMvuUal6cx7jnMgmGxlv-NAbVuA" />
 
     <!-- CSS -->
-    <link rel="stylesheet" href="../css/global.css?v=3">
-    <link rel="stylesheet" href="../css/contacto.css?v=5">
+    <link rel="stylesheet" href="../css/global.css?v=6">
+    <link rel="stylesheet" href="../css/contacto.css?v=6">
 
     <!-- Icons / fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -100,7 +100,11 @@
                 <img class="logo-img" src="../img/it_logo.png"
                     alt="Logo de Import Tech BA, tecnología y venta de productos">
             </a>
-            <nav class="nav-links">
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false"
+                aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="nav-links" id="navLinks">
                 <a class="" href="../index.html">Inicio</a>
                 <a class="" href="productos.html">Productos</a>
                 <a class="activo" href="contacto.html" aria-current="page">Contacto</a>
@@ -267,7 +271,7 @@
     </noscript>
 
     <script src="../js/config.js?v=7"></script>
-    <script src="../js/global.js?v=6"></script>
+    <script src="../js/global.js?v=7"></script>
     <script src="../js/contacto.js?v=1"></script>
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </body>

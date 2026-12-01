@@ -56,7 +56,7 @@
     <meta name="google-site-verification" content="9tONQyHOdNFWzKTlXMvuUal6cx7jnMgmGxlv-NAbVuA" />
 
     <!-- CSS -->
-    <link rel="stylesheet" href="../css/global.css?v=4">
+    <link rel="stylesheet" href="../css/global.css?v=6">
     <link rel="stylesheet" href="../css/productos.css?v=10">
 
     <!-- Icons / fonts -->
@@ -100,7 +100,11 @@
         <header class="navbar" role="banner"> <a class="logo" href="../index.html"
                 aria-label="Ir al inicio - Import Tech BA"> <img class="logo-img" src="../img/it_logo.png"
                     alt="Logo Import Tech BA"> </a>
-            <nav class="nav-links" role="navigation" aria-label="Menú principal">
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false"
+                aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="nav-links" id="navLinks" role="navigation" aria-label="Menú principal">
                 <a href="../index.html">Inicio</a>
                 <a class="activo" href="productos.html" aria-current="page">Productos</a>
                 <a href="contacto.html">Contacto</a>
@@ -271,7 +275,7 @@
         <!-- SCRIPTS -->
         <script src="../js/config.js?v=7" defer></script>
         <script src="../js/productos.js?v=17" defer></script>
-        <script src="../js/global.js?v=6" defer></script>
+        <script src="../js/global.js?v=7" defer></script>
     <!-- </div> -->
 </body>
 

@@ -35,6 +35,34 @@
         }
     }, true);
 
+    /* ------- Menú hamburguesa (celulares) ------- */
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    if (menuBtn && navLinks) {
+        const alternarMenu = (abrir) => {
+            navLinks.classList.toggle("abierto", abrir);
+            menuBtn.setAttribute("aria-expanded", String(abrir));
+            menuBtn.setAttribute("aria-label", abrir ? "Cerrar menú" : "Abrir menú");
+        };
+        const estaAbierto = () => navLinks.classList.contains("abierto");
+
+        menuBtn.addEventListener("click", () => alternarMenu(!estaAbierto()));
+
+        // Se cierra al tocar un link, tocar afuera o apretar Escape.
+        navLinks.addEventListener("click", (e) => {
+            if (e.target.closest("a")) alternarMenu(false);
+        });
+        document.addEventListener("click", (e) => {
+            if (estaAbierto() && !e.target.closest(".navbar")) alternarMenu(false);
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && estaAbierto()) {
+                alternarMenu(false);
+                menuBtn.focus();
+            }
+        });
+    }
+
     /* ===================================================================
        ANIMACIÓN DE PARTÍCULAS (CANVAS)
        =================================================================== */
