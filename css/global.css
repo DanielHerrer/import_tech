@@ -56,7 +56,9 @@ body {
   align-items: center;
   padding: 10px 30px;
   background-color: #222;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, #7B2EE7, #d445ff 50%, #24E2FA) 1;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
 }
 
 .logo {
@@ -286,9 +288,6 @@ body {
 
   .navbar {
     padding: 12px 40px;
-    border-bottom: 2px solid transparent;
-    border-image: linear-gradient(90deg, #7B2EE7, #d445ff 50%, #24E2FA) 1;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
   }
 
   .logo-img {
@@ -383,14 +382,16 @@ body {
     transform: translateY(-9px) rotate(-45deg);
   }
 
+  /* El menú se despliega debajo de la línea de colores */
   .nav-links {
     position: absolute;
-    top: 100%;
+    top: calc(100% + 2px);
     left: 0;
     width: 100%;
     padding: 0.5em 1em 1em 1em;
     background-color: #222;
-    border-top: 1px solid #3d3d3d;
+    border-bottom: 2px solid transparent;
+    border-image: linear-gradient(90deg, #7B2EE7, #d445ff 50%, #24E2FA) 1;
     box-shadow: 0 10px 18px rgba(0, 0, 0, 0.35);
     visibility: hidden;
     opacity: 0;
@@ -407,14 +408,32 @@ body {
   .nav-links a,
   .nav-links a.activo {
     display: block;
-    padding: 0.85em 1em;
-    margin-top: 0.35em;
+    padding: 0.85em 1.25em;
+    margin-top: 0.4em;
     font-size: 1rem;
-    border-radius: 8px;
+    border: 1px solid transparent;
+    border-radius: 20px 2px 20px 2px;
+    transition: 0.2s all;
   }
 
-  .nav-links a:active {
-    background-color: #3d3d3d;
+  .nav-links a:hover,
+  .nav-links a:active,
+  .nav-links a:focus-visible {
+    color: #fff;
+    background-color: rgba(212, 69, 255, 0.15);
+    border-color: #d445ff;
+    outline: none;
+  }
+
+  .nav-links a.activo {
+    font-weight: 600;
+    background: linear-gradient(135deg, #7B2EE7, #b04fc4);
+    box-shadow: 0 2px 12px rgba(176, 79, 196, 0.45);
+  }
+
+  .menu-btn:hover span,
+  .menu-btn[aria-expanded="true"] span {
+    background-color: #d445ff;
   }
 
 }
