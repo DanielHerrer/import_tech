@@ -234,7 +234,7 @@
         const titleModal = document.querySelector(".title-modal");
         if (titleModal) {
             titleModal.innerHTML =
-                "<b>Novedades</b> · Ofertas todos los días!";
+                "<b>Novedades</b> · Ofertas todos los días! 😎😄";
                 // "<b>Estamos teniendo inconvenientes con Instagram</b> · Gracias por su comprensión";
         }
 
@@ -254,8 +254,8 @@
                     /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
                     window.innerWidth <= 768;
                 const rutaImg = esCelular
-                    ? "../img/banner_4_vertical.png" //"../img/banner_error_ig_vertical.png"
-                    : "../img/banner_4.png"; //"../img/banner_error_ig.jpeg"
+                    ? "../img/banner_4_vertical_navidad.png" //"../img/banner_error_ig_vertical.png"
+                    : "../img/banner_4_navidad.png"; //"../img/banner_error_ig.jpeg"
 
                 // Se precarga la imagen en segundo plano y recién cuando está
                 // completamente cargada se muestra el modal (evita el cuadro vacío).
