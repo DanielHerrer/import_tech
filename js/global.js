@@ -13,6 +13,20 @@
     /* ------- Recargar página => volver arriba ------- */
     window.addEventListener("beforeunload", () => window.scrollTo(0, 0));
 
+    /* ------- Número de WhatsApp (sale de IT.WHATSAPP en config.js) ------- */
+    // Corrige cualquier link wa.me de la página (botón flotante, contacto,
+    // datos para Google) y los textos marcados con data-wpp-numero.
+    const WPP_URL = /wa\.me\/\d+/g;
+    document.querySelectorAll('a[href*="wa.me/"]').forEach((a) => {
+        a.href = a.href.replace(WPP_URL, `wa.me/${IT.WHATSAPP}`);
+    });
+    document.querySelectorAll('script[type="application/ld+json"]').forEach((el) => {
+        el.textContent = el.textContent.replace(WPP_URL, `wa.me/${IT.WHATSAPP}`);
+    });
+    document.querySelectorAll("[data-wpp-numero]").forEach((el) => {
+        el.textContent = IT.telefonoVisible();
+    });
+
     /* ------- Imágenes de producto rotas => siguiente foto o ícono ------- */
     // Si la imagen tiene fotos de respaldo (data-respaldo), prueba la
     // siguiente; si no quedan, muestra el ícono "sin imagen".

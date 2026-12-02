@@ -280,3 +280,10 @@ a.info-tag:hover {
 /*-------------------------------------------------------------------------------------------------------------------- */
 /* 6. Escritorio */
 @media (min-width: 992px) {}
+
+/* Escritorio chico: menos margen para que el correo entre en un renglón */
+@media (min-width: 992px) and (max-width: 1199px) {
+    .div-info {
+        padding: 2em 2em;
+    }
+}

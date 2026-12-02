@@ -22,6 +22,9 @@ const IT = (() => {
         "DJI Osmo Pocket 4 Pro"
     ];
 
+    // Número de WhatsApp de toda la web (sin "+", espacios ni guiones).
+    // Al cambiarlo se actualizan solos todos los links wa.me y los textos
+    // con data-wpp-numero (ver global.js).
     const WHATSAPP = "5491162817467";
 
     // Imagen de reemplazo (ícono de cámara gris) para productos sin foto
@@ -100,6 +103,14 @@ const IT = (() => {
     const urlWhatsApp = (texto) =>
         `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
 
+    // Número para mostrar en pantalla: "5491162817467" => "+54 9 11 62817467".
+    // Pensado para celulares de CABA/GBA (549 + 11 + 8 dígitos); si el número
+    // tiene otro formato, se muestra entero con "+" adelante.
+    const telefonoVisible = () =>
+        /^54911\d{8}$/.test(WHATSAPP)
+            ? `+54 9 11 ${WHATSAPP.slice(5)}`
+            : `+${WHATSAPP}`;
+
     return {
         RUTA_JSON,
         NOMBRES_NOVEDAD,
@@ -114,6 +125,7 @@ const IT = (() => {
         ordenarCatalogo,
         cantidadDestacados,
         cargarCatalogo,
-        urlWhatsApp
+        urlWhatsApp,
+        telefonoVisible
     };
 })();
