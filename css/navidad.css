@@ -1,0 +1,112 @@
+/* =====================================================================
+   navidad.css — Guirnaldas navideñas fijas a los costados (index, productos y contacto)
+
+   Para quitarlas después de las fiestas: borrar en index.html, html/productos.html y html/contacto.html el <link>
+   a este archivo y el <script> de js/navidad.js.
+   ===================================================================== */
+
+/* Ancho de la guirnalda, disponible en toda la página */
+:root {
+    --navidad-ancho: 52px;
+}
+
+.navidad-lado {
+    --ancho: var(--navidad-ancho);
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: var(--ancho);
+    z-index: 900;          /* debajo de la botonera (998), menú y modales */
+    pointer-events: none;  /* no bloquea ningún clic */
+}
+
+.navidad-izquierda {
+    left: 0;
+}
+
+/* El lado derecho es el mismo dibujo, espejado */
+.navidad-derecha {
+    right: 0;
+    transform: scaleX(-1);
+}
+
+.navidad-lado svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* Focos de la guirnalda: titilan cada uno a su ritmo */
+.navidad-lado .foco {
+    animation: titilar var(--duracion, 2s) ease-in-out var(--demora, 0s) infinite alternate;
+}
+
+@keyframes titilar {
+    0%, 35% {
+        opacity: 0.25;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Si el visitante pidió menos movimiento, las luces quedan prendidas */
+@media (prefers-reduced-motion: reduce) {
+    .navidad-lado .foco {
+        animation: none;
+    }
+}
+
+/* Tablet: más angosta */
+@media (max-width: 991px) {
+    :root {
+        --navidad-ancho: 36px;
+    }
+}
+
+/* Celular: muy finita, para no tapar contenido */
+@media (max-width: 575px) {
+    :root {
+        --navidad-ancho: 20px;
+    }
+}
+
+/* productos.html: el título, la miga de pan, el selector y el contador no quedan debajo de la guirnalda */
+.productos-head {
+    padding-inline: var(--navidad-ancho);
+}
+
+.productos-cant {
+    padding-inline: calc(var(--navidad-ancho) + 1em);
+}
+
+/* productos.html: gorrito navideño puesto en la esquina derecha del buscador */
+.busqueda-gorro {
+    position: absolute;
+    top: -17px;
+    right: -16px;
+    width: 38px;
+    height: auto;
+    transform: rotate(36deg);
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.4));
+    pointer-events: none;
+}
+
+/* Celular: más chico y más abajo, para no tocar el header ni la guirnalda */
+@media (max-width: 575px) {
+    .busqueda-gorro {
+        top: -14px;
+        right: -1px;
+        width: 30px;
+    }
+}
+
+/* contacto.html: el texto, los botones y el formulario no quedan debajo de la guirnalda
+   (en celular ya tienen margen suficiente) */
+@media (min-width: 576px) {
+    .div-contacto {
+        padding-inline: calc(var(--navidad-ancho) + 1em);
+    }
+}

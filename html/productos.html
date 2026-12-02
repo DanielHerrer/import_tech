@@ -58,6 +58,8 @@
     <!-- CSS -->
     <link rel="stylesheet" href="../css/global.css?v=7">
     <link rel="stylesheet" href="../css/productos.css?v=10">
+    <!-- Decoración navideña (quitar después de las fiestas, junto con js/navidad.js) -->
+    <link rel="stylesheet" href="../css/navidad.css?v=9">
 
     <!-- Icons / fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -143,6 +145,21 @@
                     <div class="busqueda-input">
                         <input type="text" name="busqueda" id="texto" placeholder="Buscar producto..." aria-label="Buscar producto">
                         <span id="clearInput" class="clear-btn">×</span>
+                        <!-- Gorrito navideño en la esquina derecha del buscador (quitar después de las fiestas) -->
+                        <svg class="busqueda-gorro" viewBox="0 0 64 56" aria-hidden="true" focusable="false">
+                            <defs>
+                                <linearGradient id="gorroRojo" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="#ff3b4e"/>
+                                    <stop offset="1" stop-color="#a50e1e"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M8 42 C10 24 20 8 36 6 C46 5 54 10 57 20 C52 16 46 15 42 18 C46 26 50 34 52 42 Z"
+                                fill="url(#gorroRojo)" stroke="#7a0915" stroke-width="1.2" stroke-linejoin="round"/>
+                            <path d="M16 36 C18 24 25 14 34 11" fill="none" stroke="#ff9aa5" stroke-width="2.2"
+                                stroke-linecap="round" opacity="0.6"/>
+                            <rect x="3" y="39" width="54" height="12" rx="6" fill="#fff" stroke="#d9d9e3" stroke-width="1"/>
+                            <circle cx="57" cy="22" r="6.5" fill="#fff" stroke="#d9d9e3" stroke-width="1"/>
+                        </svg>
                     </div>
                 </div>
                 <!-- CATEGORÍAS COMO BOTONES / CHIPS -->
@@ -276,6 +293,8 @@
         <script src="../js/config.js?v=9" defer></script>
         <script src="../js/productos.js?v=17" defer></script>
         <script src="../js/global.js?v=9" defer></script>
+        <!-- Decoración navideña (quitar después de las fiestas, junto con css/navidad.css) -->
+        <script src="../js/navidad.js?v=8" defer></script>
     <!-- </div> -->
 </body>
 
