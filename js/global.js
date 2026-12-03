@@ -49,6 +49,43 @@
         }
     }, true);
 
+    /* ------- Rueda de carga en las imágenes de producto ------- */
+    // Mientras la imagen carga, el CSS la oculta y muestra una rueda giratoria
+    // (ver "RUEDA DE CARGA" en global.css). Cuando termina de cargar al 100%
+    // se le pone la clase .img-cargada y aparece con un fundido.
+    // Si cambia el src (foto de respaldo, otra versión, miniatura) vuelve a
+    // mostrarse la rueda hasta que cargue la nueva.
+    const SELECTOR_IMG_CARGA = ".img-card, .img-1 img, .sub-img img";
+
+    const revisarCarga = (img) => {
+        const cargada = img.complete && img.naturalWidth > 0;
+        img.classList.toggle("img-cargada", cargada);
+    };
+
+    document.addEventListener("load", (e) => {
+        const img = e.target;
+        if (img instanceof HTMLImageElement && img.matches(SELECTOR_IMG_CARGA)) {
+            img.classList.add("img-cargada");
+        }
+    }, true);
+
+    new MutationObserver((cambios) => {
+        cambios.forEach((c) => {
+            if (c.type === "attributes") {
+                if (c.target.matches(SELECTOR_IMG_CARGA)) revisarCarga(c.target);
+                return;
+            }
+            c.addedNodes.forEach((nodo) => {
+                if (!(nodo instanceof Element)) return;
+                if (nodo.matches(SELECTOR_IMG_CARGA)) revisarCarga(nodo);
+                nodo.querySelectorAll(SELECTOR_IMG_CARGA).forEach(revisarCarga);
+            });
+        });
+    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
+
+    // Las que ya estaban en la página al cargar este script
+    document.querySelectorAll(SELECTOR_IMG_CARGA).forEach(revisarCarga);
+
     /* ------- Menú hamburguesa (celulares) ------- */
     const menuBtn = document.getElementById("menuBtn");
     const navLinks = document.getElementById("navLinks");
