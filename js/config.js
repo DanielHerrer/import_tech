@@ -27,10 +27,10 @@ const IT = (() => {
     // con data-wpp-numero (ver global.js).
     const WHATSAPP = "5491162817467";
 
-    // ID de Google Analytics 4 (empieza con "G-"). Se saca de analytics.google.com
+    // ID de Google Analytics 4. Se saca de analytics.google.com
     // > Administrar > Flujos de datos. Mientras esté vacío no se carga Analytics.
     // Solo se activa si el visitante acepta las cookies (ver global.js).
-    const GA_ID = "";
+    const GA_ID = "G-J7J3MP6MQE";
 
     // Imagen de reemplazo (ícono de cámara gris) para productos sin foto
     // o con el link de la imagen roto. Es un SVG embebido: no depende de rutas.
