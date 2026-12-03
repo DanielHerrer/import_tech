@@ -224,7 +224,8 @@ body {
   justify-content: space-around;
 }
 
-.footer-col h4 {
+.footer-col h3 {
+  font-size: 1em;
   margin-bottom: 10px;
 }
 
@@ -494,7 +495,8 @@ body {
     text-align: start;
   }
 
-  .footer-col h4 {
+  .footer-col h3 {
+    font-size: 1em;
     margin-bottom: 10px;
   }
 
@@ -571,7 +573,8 @@ body {
     width: 100%;
   }
 
-  .footer-col h4 {
+  .footer-col h3 {
+    font-size: 1em;
     margin-bottom: 10px;
   }
 
@@ -645,7 +648,8 @@ body {
     width: 100%;
   }
 
-  .footer-col h4 {
+  .footer-col h3 {
+    font-size: 1em;
     margin-bottom: 10px;
   }
 

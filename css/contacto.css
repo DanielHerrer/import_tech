@@ -20,6 +20,11 @@
     font-size: 1.1rem;
 }
 
+/* "Import Tech · BA" debajo de la info: mismo tamaño que el texto */
+.info-marca {
+    font-size: 1em;
+}
+
 address {
     margin: 1.5em 0;
 }
