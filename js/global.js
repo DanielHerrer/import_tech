@@ -239,6 +239,110 @@
     });
 
     /* ===================================================================
+       AVISO DE COOKIES + Google Analytics
+       - Analytics solo se carga si el visitante toca "Aceptar".
+       - Mientras no decida, el modal diario espera (primero el aviso,
+         después las novedades), así nunca se tapan entre sí.
+       - Los links/botones con data-abrir-cookies vuelven a mostrar el aviso.
+       =================================================================== */
+    const CLAVE_COOKIES = "cookiesConsentimiento";
+
+    const leerConsentimiento = () => {
+        try { return localStorage.getItem(CLAVE_COOKIES); } catch { return null; }
+    };
+    const guardarConsentimiento = (valor) => {
+        try { localStorage.setItem(CLAVE_COOKIES, valor); } catch { /* modo privado */ }
+    };
+
+    const alDecidir = [];
+    const cuandoDecida = (fn) => (leerConsentimiento() ? fn() : alDecidir.push(fn));
+
+    function cargarAnalitica() {
+        if (!IT.GA_ID) return;
+        window[`ga-disable-${IT.GA_ID}`] = false;
+        if (window.gtag) return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag("js", new Date());
+        window.gtag("config", IT.GA_ID);
+        const s = document.createElement("script");
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${IT.GA_ID}`;
+        document.head.appendChild(s);
+    }
+
+    function apagarAnalitica() {
+        if (!IT.GA_ID) return;
+        window[`ga-disable-${IT.GA_ID}`] = true;
+        // Borra las cookies _ga que hayan quedado de una aceptación anterior
+        const host = location.hostname;
+        const dominios = ["", `; domain=${host}`, `; domain=.${host.replace(/^www\./, "")}`];
+        document.cookie.split(";")
+            .map((c) => c.split("=")[0].trim())
+            .filter((n) => n === "_ga" || n.startsWith("_ga_"))
+            .forEach((n) => dominios.forEach((d) => {
+                document.cookie = `${n}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d}`;
+            }));
+    }
+
+    // Ruta a la política de privacidad desde la página actual
+    const rutaPrivacidad = location.pathname.includes("/html/") ? "privacidad.html" : "html/privacidad.html";
+
+    let avisoCookies = null;
+
+    function crearAviso() {
+        avisoCookies = document.createElement("div");
+        avisoCookies.className = "cookies-aviso";
+        avisoCookies.setAttribute("role", "region");
+        avisoCookies.setAttribute("aria-label", "Aviso de cookies");
+        avisoCookies.innerHTML = `
+            <span class="cookies-icono" aria-hidden="true"><i class="fa-solid fa-cookie-bite"></i></span>
+            <p class="cookies-texto">
+                Usamos cookies de <b>Google Analytics</b> para saber cuántas personas nos visitan y mejorar la tienda.
+                Solo se activan si aceptás. <a href="${rutaPrivacidad}#cookies">Más información</a>
+            </p>
+            <div class="cookies-botones">
+                <button type="button" class="cookies-btn cookies-rechazar">Rechazar</button>
+                <button type="button" class="cookies-btn cookies-aceptar">Aceptar</button>
+            </div>`;
+        document.body.appendChild(avisoCookies);
+
+        avisoCookies.querySelector(".cookies-aceptar").addEventListener("click", () => decidir("aceptado"));
+        avisoCookies.querySelector(".cookies-rechazar").addEventListener("click", () => decidir("rechazado"));
+    }
+
+    function mostrarAviso() {
+        if (!avisoCookies) crearAviso();
+        avisoCookies.hidden = false;
+        void avisoCookies.offsetWidth; // fuerza el reflow para que se vea la animación de entrada
+        avisoCookies.classList.add("visible");
+    }
+
+    function ocultarAviso() {
+        if (!avisoCookies) return;
+        avisoCookies.classList.remove("visible");
+        setTimeout(() => { avisoCookies.hidden = true; }, 300);
+    }
+
+    function decidir(valor) {
+        guardarConsentimiento(valor);
+        if (valor === "aceptado") cargarAnalitica();
+        else apagarAnalitica();
+        ocultarAviso();
+        alDecidir.splice(0).forEach((fn) => fn());
+    }
+
+    if (leerConsentimiento() === "aceptado") cargarAnalitica();
+    else if (!leerConsentimiento()) setTimeout(mostrarAviso, 600);
+
+    document.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-abrir-cookies]");
+        if (!btn) return;
+        e.preventDefault();
+        mostrarAviso();
+    });
+
+    /* ===================================================================
        MODAL diario (Novedades / avisos)
        =================================================================== */
     const overlay = document.getElementById("overlay");
@@ -262,7 +366,8 @@
             localStorage.setItem("popupFecha", new Date().toDateString());
         };
 
-        if (!yaSeMostroHoy()) {
+        // El modal espera a que el visitante responda el aviso de cookies
+        if (!yaSeMostroHoy()) cuandoDecida(() => {
             if (imgModal) {
                 const esCelular =
                     /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
@@ -283,7 +388,7 @@
             } else {
                 mostrarModal();
             }
-        }
+        });
 
         closeBtn.addEventListener("click", () => {
             overlay.style.display = "none";
