@@ -146,9 +146,109 @@ body {
   border: none;
 }
 
-.social-buttons .btn .whatsapp {
-  /* background-color: greenyellow; */
-  /* color: #fff; */
+/* BOTÓN FLOTANTE DE WHATSAPP
+   Verde oficial, ícono blanco, un pulso suave cada tanto para llamar la
+   atención y una etiqueta "¿Consultas? Escribinos" que aparece al pasar el
+   mouse (o sola una vez por visita, ver global.js). */
+.social-buttons .btn.whatsapp {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  overflow: visible;
+  background: linear-gradient(145deg, #2fe074, #1ebe5b);
+  color: #fff;
+  font-size: 1.95rem;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45), 0 2px 6px rgba(0, 0, 0, 0.2);
+  animation: wpp-pulso 3s ease-out 1.5s infinite;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.social-buttons .btn.whatsapp i {
+  line-height: 1;
+}
+
+.social-buttons .btn.whatsapp:hover,
+.social-buttons .btn.whatsapp:focus-visible {
+  transform: scale(1.08);
+  filter: brightness(1.05);
+  animation-play-state: paused;
+}
+
+.social-buttons .btn.whatsapp:active {
+  transform: scale(0.96);
+}
+
+/* Onda que sale del botón y se desvanece */
+@keyframes wpp-pulso {
+  0% {
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45), 0 2px 6px rgba(0, 0, 0, 0.2),
+      0 0 0 0 rgba(37, 211, 102, 0.55);
+  }
+
+  45%,
+  100% {
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45), 0 2px 6px rgba(0, 0, 0, 0.2),
+      0 0 0 18px rgba(37, 211, 102, 0);
+  }
+}
+
+/* Etiqueta a la izquierda del botón */
+.wpp-etiqueta {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 14px);
+  padding: 8px 13px;
+  border-radius: 10px;
+  background: #fff;
+  color: #1f2d3d;
+  font: 400 0.85rem 'Inter', sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transform: translate(8px, -50%);
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+}
+
+.wpp-etiqueta b {
+  color: #128c4a;
+}
+
+/* Piquito que apunta al botón */
+.wpp-etiqueta::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -5px;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.social-buttons .btn.whatsapp:hover .wpp-etiqueta,
+.social-buttons .btn.whatsapp:focus-visible .wpp-etiqueta,
+.social-buttons .btn.whatsapp.saludo .wpp-etiqueta {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+/* En pantallas táctiles no hay "hover": solo se ve el saludo automático */
+@media (hover: none) {
+  .social-buttons .btn.whatsapp:hover .wpp-etiqueta {
+    opacity: 0;
+  }
+
+  .social-buttons .btn.whatsapp.saludo .wpp-etiqueta {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-buttons .btn.whatsapp {
+    animation: none;
+  }
 }
 
 /* MODAL NOTICIAS ___________________________________________________________ */

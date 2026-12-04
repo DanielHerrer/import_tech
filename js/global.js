@@ -49,6 +49,35 @@
         }
     }, true);
 
+    /* ------- Botón flotante de WhatsApp ------- */
+    const botonWpp = document.querySelector(".social-buttons .whatsapp");
+    if (botonWpp) {
+        // Al tocarlo arma un mensaje según la página: en detalles menciona
+        // el producto que se está mirando. Y si Analytics está activo,
+        // registra el clic para saber cuántas consultas salen de la web.
+        botonWpp.addEventListener("click", () => {
+            const titulo = document.getElementById("producto-title")?.textContent.trim();
+            const texto = titulo && !/cargando/i.test(titulo)
+                ? `¡Hola! Estoy viendo el ${titulo} en la web y quería hacer una consulta.`
+                : "¡Hola! Vengo de la web de Import Tech BA y quería hacer una consulta.";
+            botonWpp.href = IT.urlWhatsApp(texto);
+            if (window.gtag) window.gtag("event", "click_whatsapp", { pagina: location.pathname });
+        });
+
+        // Saludo: la etiqueta "¿Consultas? Escribinos" se muestra sola unos
+        // segundos, una vez por visita, si no está el aviso de cookies abierto.
+        let yaSaludo = false;
+        try { yaSaludo = sessionStorage.getItem("wppSaludo") === "1"; } catch { /* modo privado */ }
+        if (!yaSaludo) {
+            setTimeout(() => {
+                if (document.querySelector(".cookies-aviso.visible")) return;
+                botonWpp.classList.add("saludo");
+                try { sessionStorage.setItem("wppSaludo", "1"); } catch { /* modo privado */ }
+                setTimeout(() => botonWpp.classList.remove("saludo"), 5000);
+            }, 4000);
+        }
+    }
+
     /* ------- Rueda de carga en las imágenes de producto ------- */
     // Mientras la imagen carga, el CSS la oculta y muestra una rueda giratoria
     // (ver "RUEDA DE CARGA" en global.css). Cuando termina de cargar al 100%
