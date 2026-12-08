@@ -27,31 +27,166 @@
 
     /* ----------- Lógica de filtrado (pura: no muta, no toca DOM) ------ */
 
-    function coincideBusqueda(producto, termino) {
-        if (!termino) return true;
+    /* ---------------------- Sinónimos de búsqueda --------------------- */
+    // Cada grupo junta palabras que la gente usa para lo mismo.
+    //   palabras:  términos genéricos; buscar cualquiera activa el grupo entero.
+    //   incluye:   marcas/modelos que se buscan cuando se activa el grupo, pero que
+    //              NO lo activan (buscar "celular" encuentra iPhone, pero buscar
+    //              "iphone" no trae Redmi ni Motorola).
+    //   categoria: (opcional) suma puntos a los productos de esa categoría.
+    // Escribir en minúscula, sin acentos y en singular (los plurales se resuelven solos).
+    // Para agregar uno nuevo, sumar una línea con el mismo formato.
+    const SINONIMOS = [
+        { palabras: ["auricular", "audifono", "headphone", "headset", "earbud"], incluye: ["airpod", "bud"] },
+        { palabras: ["parlante", "bocina", "speaker", "altavoz"], incluye: ["jbl", "homepod", "echo"] },
+        { palabras: ["celular", "telefono", "smartphone", "movil"], incluye: ["iphone", "motorola", "moto", "redmi", "poco"], categoria: "Celular" },
+        { palabras: ["notebook", "laptop", "computadora", "computador", "ordenador"], incluye: ["macbook", "imac", "mac"], categoria: "Ordenador" },
+        { palabras: ["tablet", "tableta", "lector"], incluye: ["ipad", "pad", "kindle"], categoria: "Tablet" },
+        { palabras: ["consola", "videojuego", "juego", "gamer", "gaming"], incluye: ["playstation", "ps5", "xbox", "nintendo", "joystick", "joy-con"], categoria: "Videojuegos" },
+        { palabras: ["joystick", "gamepad"], incluye: ["joy-con"] },
+        { palabras: ["camara", "fotografia", "mirrorless", "reflex", "dslr"], incluye: ["gopro", "insta360", "osmo", "canon", "nikon"], categoria: "Fotografía" },
+        { palabras: ["dron", "drone", "cuadricoptero"], incluye: ["mavic", "avata"], categoria: "Dron" },
+        { palabras: ["reloj", "smartwatch"], incluye: ["watch", "garmin"] },
+        { palabras: ["anteojo", "gafa", "glasses"], incluye: ["ray-ban", "rayban"], categoria: "Lentes" },
+        { palabras: ["microfono"], incluye: ["mic"] },
+        { palabras: ["vr", "visor"], incluye: ["quest", "realidad virtual"] },
+        { palabras: ["aspiradora"], incluye: ["vacuum"] },
+        { palabras: ["secador", "secadora"], incluye: ["dyson"] },
+        { palabras: ["tv", "television", "streaming"], incluye: ["chromecast"] }
+    ];
 
-        // Buscar en nombre, marca, categoría y el nombre de cada versión (no en la descripción)
-        const campos = [producto.nombre, producto.marca, producto.categoria];
-        if (Array.isArray(producto.versiones)) {
-            for (const v of producto.versiones) {
-                campos.push(v.nombre_version);
-            }
+    // Raíz simple para tolerar plurales: "auriculares" -> "auricular", "drones" -> "dron".
+    function raiz(w) {
+        if (w.length > 5 && w.endsWith("es")) return w.slice(0, -2);
+        if (w.length > 3 && w.endsWith("s")) return w.slice(0, -1);
+        return w;
+    }
+
+    // Una palabra buscada pertenece a un grupo si su raíz y la de algún término
+    // empiezan igual (mín. 4 letras): así "celu" ya activa el grupo de celulares.
+    const GRUPOS = SINONIMOS.map((g) => ({
+        raices: g.palabras.map((p) => raiz(IT.normalizar(p))),
+        incluye: (g.incluye || []).map((p) => IT.normalizar(p)),
+        categoria: g.categoria || ""
+    }));
+
+    function gruposDe(r) {
+        if (r.length < 4) return GRUPOS.filter((g) => g.raices.includes(r));
+        return GRUPOS.filter((g) =>
+            g.raices.some((t) => t === r || (t.length >= 4 && (t.startsWith(r) || r.startsWith(t))))
+        );
+    }
+
+    /* ----------------------- Índice de productos ---------------------- */
+    // Texto normalizado de cada producto, calculado una sola vez (las descripciones son largas).
+    const indice = new WeakMap();
+
+    function textosDe(producto) {
+        let t = indice.get(producto);
+        if (!t) {
+            const versiones = Array.isArray(producto.versiones) ? producto.versiones : [];
+            t = {
+                nombre: IT.normalizar([producto.nombre, ...versiones.map((v) => v.nombre_version)].join(" | ")),
+                marca: IT.normalizar(producto.marca),
+                categoria: IT.normalizar(producto.categoria),
+                // la primera versión se usa para puntuar (cuántas veces y qué tan arriba)
+                desc: IT.normalizar(versiones[0] && versiones[0].descripcion),
+                descTodas: IT.normalizar(versiones.map((v) => v.descripcion).join(" | "))
+            };
+            indice.set(producto, t);
         }
-        return campos.some((campo) => IT.normalizar(campo).includes(termino));
+        return t;
+    }
+
+    /* ---------------------------- Puntaje ----------------------------- */
+    const escaparRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+    // En la descripción (texto largo) la palabra tiene que empezar en un borde,
+    // y las cortas o numéricas ("pro", "15") tienen que estar enteras,
+    // para que "pro" no encuentre "procesador" ni "15" encuentre "1500mAh".
+    function regexDescripcion(texto) {
+        const entera = texto.length <= 3 || /^\d+$/.test(texto);
+        return new RegExp(`(^|[^a-z0-9])${escaparRegex(texto)}${entera ? "(?![a-z0-9])" : ""}`, "g");
+    }
+
+    // Prepara cada palabra buscada con sus alternativas (ella misma + sinónimos).
+    function prepararPalabra(texto) {
+        const r = raiz(texto);
+        const grupos = gruposDe(r);
+        const sinonimos = new Set();
+        for (const g of grupos) for (const t of [...g.raices, ...g.incluye]) if (t !== r) sinonimos.add(t);
+        const alternativas = [{ texto: r, sinonimo: false }, ...[...sinonimos].map((t) => ({ texto: t, sinonimo: true }))];
+        for (const a of alternativas) a.regex = regexDescripcion(a.texto);
+        return {
+            alternativas,
+            categorias: new Set(grupos.map((g) => g.categoria).filter(Boolean))
+        };
+    }
+
+    // Puntos que aporta la descripción: más si se menciona varias veces y arriba de todo.
+    function puntosDescripcion(alt, t) {
+        alt.regex.lastIndex = 0;
+        let cant = 0;
+        let primera = -1;
+        let m;
+        while ((m = alt.regex.exec(t.desc)) && cant < 6) {
+            if (primera < 0) primera = m.index;
+            cant++;
+        }
+        if (!cant) {
+            // aparece solo en otra versión: coincide, pero suma poco
+            alt.regex.lastIndex = 0;
+            return alt.regex.test(t.descTodas) ? 2 : 0;
+        }
+        const arriba = primera < 300 ? 20 : primera < 1000 ? 10 : 0;
+        const pts = cant * 3 + arriba;
+        return alt.sinonimo ? Math.round(pts * 0.6) : pts;
+    }
+
+    // Puntaje de una palabra en un producto (0 = no aparece en ningún lado).
+    //   nombre: 100 (sinónimo 80) · categoría: 60 · marca: 50 · descripción: hasta ~38
+    function puntosPalabra(w, p, t) {
+        let fuerte = 0;
+        let desc = 0;
+        for (const alt of w.alternativas) {
+            if (t.nombre.includes(alt.texto)) fuerte = Math.max(fuerte, alt.sinonimo ? 80 : 100);
+            if (t.categoria.includes(alt.texto)) fuerte = Math.max(fuerte, 60);
+            if (t.marca.includes(alt.texto)) fuerte = Math.max(fuerte, 50);
+            desc = Math.max(desc, puntosDescripcion(alt, t));
+        }
+        if (w.categorias.has(p.categoria)) fuerte = Math.max(fuerte, 60);
+        return fuerte + desc;
+    }
+
+    // Puntaje total; -1 si alguna palabra no aparece en ningún lado.
+    function puntaje(p, termino, palabras) {
+        const t = textosDe(p);
+        let total = t.nombre.includes(termino) ? 150 : 0; // frase completa en el nombre
+        for (const w of palabras) {
+            const pts = puntosPalabra(w, p, t);
+            if (!pts) return -1;
+            total += pts;
+        }
+        return total;
     }
 
     function filtrar({ productos, busqueda, categoria }) {
-        const termino = IT.normalizar(busqueda);
+        const termino = IT.normalizar(busqueda).replace(/\s+/g, " ").trim();
+        const enCategoria = productos.filter((p) => !categoria || p.categoria === categoria);
 
-        // copia para no mutar el catálogo original al ordenar
-        const resultado = productos.filter(
-            (p) =>
-                (!categoria || p.categoria === categoria) &&
-                coincideBusqueda(p, termino)
-        );
+        // Sin búsqueda: orden único del sitio (novedades primero, luego más recientes)
+        if (!termino) return enCategoria.sort(IT.comparadorNovedadFecha);
 
-        // Orden único del sitio: novedades primero, luego más recientes
-        return resultado.sort(IT.comparadorNovedadFecha);
+        const palabras = termino.split(" ").map(prepararPalabra);
+        const resultado = [];
+        for (const p of enCategoria) {
+            const pts = puntaje(p, termino, palabras);
+            if (pts > 0) resultado.push({ p, pts });
+        }
+
+        // Más puntaje primero; si empatan, el orden de siempre
+        resultado.sort((a, b) => b.pts - a.pts || IT.comparadorNovedadFecha(a.p, b.p));
+        return resultado.map((x) => x.p);
     }
 
     /* -------------------------- Paginación --------------------------- */
