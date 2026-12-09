@@ -232,7 +232,7 @@
         card.innerHTML = `
             <img class="img-card" src="${IT.primeraImagen(ultimaVersion.imagenes)}" data-respaldo="${IT.respaldoImagenes(ultimaVersion.imagenes)}" alt="${prod.nombre}" itemprop="image">
             <h3 class="title-card" itemprop="name">${prod.nombre}</h3>
-            <a href="detalles.html?id=${prod.id}" class="btn-card" itemprop="url">Ver más</a>
+            <a href="detalles.html?id=${prod.id}" class="btn-card" itemprop="url">Ver más <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         `;
 
         if (prod.versiones.length > 1) {
