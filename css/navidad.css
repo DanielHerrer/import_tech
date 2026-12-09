@@ -35,16 +35,34 @@
     width: 100%;
     height: 100%;
     overflow: visible;
+    /* sombra suave hacia adentro de la página: despega la guirnalda del fondo
+       (el lado derecho está espejado, así que su sombra también va hacia adentro) */
+    filter: drop-shadow(3px 2px 3px rgba(0, 0, 0, 0.35));
 }
 
-/* Focos de la guirnalda: titilan cada uno a su ritmo */
-.navidad-lado .foco {
-    animation: titilar var(--duracion, 2s) ease-in-out var(--demora, 0s) infinite alternate;
+/* Focos: titilan cada uno a su ritmo. El halo se apaga más que la bombita,
+   así nunca quedan "muertos" del todo */
+.navidad-lado .foco-halo {
+    animation: halo var(--duracion, 2s) ease-in-out var(--demora, 0s) infinite alternate;
 }
 
-@keyframes titilar {
-    0%, 35% {
-        opacity: 0.25;
+.navidad-lado .foco-vidrio {
+    animation: vidrio var(--duracion, 2s) ease-in-out var(--demora, 0s) infinite alternate;
+}
+
+@keyframes halo {
+    0%, 30% {
+        opacity: 0.15;
+    }
+
+    100% {
+        opacity: 0.85;
+    }
+}
+
+@keyframes vidrio {
+    0%, 30% {
+        opacity: 0.55;
     }
 
     100% {
@@ -52,9 +70,28 @@
     }
 }
 
-/* Si el visitante pidió menos movimiento, las luces quedan prendidas */
+/* Adornos (bolitas, estrellas, campanas, acebo): vaivén muy leve */
+.navidad-lado .adorno {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: vaiven 3.6s ease-in-out var(--demora, 0s) infinite alternate;
+}
+
+@keyframes vaiven {
+    from {
+        transform: rotate(-5deg);
+    }
+
+    to {
+        transform: rotate(5deg);
+    }
+}
+
+/* Si el visitante pidió menos movimiento: luces prendidas y adornos quietos */
 @media (prefers-reduced-motion: reduce) {
-    .navidad-lado .foco {
+    .navidad-lado .foco-halo,
+    .navidad-lado .foco-vidrio,
+    .navidad-lado .adorno {
         animation: none;
     }
 }
