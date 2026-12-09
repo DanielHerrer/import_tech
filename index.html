@@ -66,7 +66,7 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="/css/global.css?v=12">
-    <link rel="stylesheet" href="/css/index.css?v=15">
+    <link rel="stylesheet" href="/css/index.css?v=20">
     <!-- Decoración navideña (quitar después de las fiestas, junto con js/navidad.js) -->
     <link rel="stylesheet" href="/css/navidad.css?v=9">
 
@@ -291,48 +291,41 @@
             </h2>
             <div class="pagos-div">
                 <div class="pagos-1">
-                    <div class="pagos-item">
-                        <div class="item-icon">
-                            <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
-                        </div>
-                        <p class="item-text">Transferencia Bancaria</p>
-                    </div>
-
-                    <div class="pagos-item">
-                        <div class="item-icon">
-                            <i class="fa-brands fa-bitcoin" aria-hidden="true"></i>
-                        </div>
-                        <p class="item-text">Cryptocurrency (USDT)</p>
-                    </div>
-
-                    <div class="pagos-item">
-                        <div class="item-icon">
-                            <i class="fa-solid fa-money-bills" aria-hidden="true"></i>
-                        </div>
-                        <p class="item-text">Efectivo $ARS / $USD</p>
-                    </div>
+                    <p class="pagos-subtitulo">Pagos directos</p>
+                    <ul class="pagos-lista">
+                    <li class="pagos-item">
+                        <span class="item-icon"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></span>
+                        <span class="item-text">Transferencia bancaria</span>
+                    </li>
+                    <li class="pagos-item">
+                        <span class="item-icon"><i class="fa-brands fa-bitcoin" aria-hidden="true"></i></span>
+                        <span class="item-text">Criptomoneda (USDT)</span>
+                    </li>
+                    <li class="pagos-item">
+                        <span class="item-icon"><i class="fa-solid fa-money-bills" aria-hidden="true"></i></span>
+                        <span class="item-text">Efectivo $ARS / $USD</span>
+                    </li>
+                    </ul>
                 </div>
                 <div class="pagos-2">
-                    <div class="pagos-item">
-                        <img class="item-img" src="./img/logos/payoneer_logo.png" alt="Logo Payoneer">
-                    </div>
-
-                    <div class="pagos-item">
-                        <img class="item-img" src="./img/logos/PayPal_logo.png" alt="Logo PayPal">
-                    </div>
-
-                    <div class="pagos-item">
-                        <img class="item-img" src="./img/logos/skrill_logo.png" alt="Logo Skrill">
-                    </div>
-
-                    <div class="pagos-item">
-                        <img class="item-img" src="./img/logos/zelle_logo.png" alt="Logo Zelle">
-                    </div>
-
-                    <div class="pagos-item">
-                        <img class="item-img" src="./img/logos/wise_logo.png" alt="Logo Wise">
-                    </div>
-
+                    <p class="pagos-subtitulo">Billeteras digitales</p>
+                    <ul class="pagos-lista">
+                    <li class="pagos-item">
+                        <img class="item-img" src="./img/logos/payoneer_logo.png" alt="Payoneer" loading="lazy">
+                    </li>
+                    <li class="pagos-item">
+                        <img class="item-img" src="./img/logos/skrill_logo.png" alt="Skrill" loading="lazy">
+                    </li>
+                    <li class="pagos-item">
+                        <img class="item-img" src="./img/logos/zelle_logo.png" alt="Zelle" loading="lazy">
+                    </li>
+                    <li class="pagos-item">
+                        <img class="item-img" src="./img/logos/wise_logo.png" alt="Wise" loading="lazy">
+                    </li>
+                    <li class="pagos-item">
+                        <img class="item-img" src="./img/logos/PayPal_logo.png" alt="PayPal" loading="lazy">
+                    </li>
+                    </ul>
                 </div>
             </div>
         </section>
@@ -347,20 +340,19 @@
             </h2>
             <div class="motivos-div">
                 <div class="card-motivo">
-                    <i class="card-icon fa-regular fa-handshake" aria-hidden="true"></i>
-                    <p class="card-p">Contamos con <b>garantía oficial</b> del fabricante. Cada producto cuenta con su
-                        documentación.</p>
+                    <span class="card-icon"><i class="fa-regular fa-handshake" aria-hidden="true"></i></span>
+                    <h3 class="card-titulo">Garantía oficial</h3>
+                    <p class="card-p">Todos los productos cuentan con <b>garantía oficial</b> del fabricante y su documentación.</p>
                 </div>
                 <div class="card-motivo">
-                    <i class="card-icon fa-solid fa-ranking-star" aria-hidden="true"></i>
-                    <p class="card-p">Los <b>mejores precios</b> al día. Aseguramos ofrecer la mejores tarifas del
-                        mercado.</p>
+                    <span class="card-icon"><i class="fa-solid fa-ranking-star" aria-hidden="true"></i></span>
+                    <h3 class="card-titulo">Mejores precios</h3>
+                    <p class="card-p">Precios <b>actualizados al día</b>. Buscamos ofrecerte las mejores tarifas del mercado.</p>
                 </div>
                 <div class="card-motivo">
-                    <i class="card-icon fa-solid fa-cart-flatbed" aria-hidden="true"></i>
-                    <p class="card-p">Productos <b>originales</b>, <b>importados</b>, y <b>sellados</b>. Accesorios
-                        originales para cada dispositivo.
-                    </p>
+                    <span class="card-icon"><i class="fa-solid fa-box-open" aria-hidden="true"></i></span>
+                    <h3 class="card-titulo">100% originales</h3>
+                    <p class="card-p">Productos <b>originales</b>, <b>importados</b> y <b>sellados</b>, con accesorios originales para cada equipo.</p>
                 </div>
             </div>
         </section>
@@ -375,18 +367,19 @@
             </h2>
             <div class="envios-div">
                 <div class="card-envio">
-                    <i class="card-icon fa-solid fa-truck-fast" aria-hidden="true"></i>
-                    <p class="card-p">Envíos a todo el país usando <b>Correo Argentino</b> o <b>Correo Andreani</b>.</p>
+                    <span class="card-icon"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i></span>
+                    <h3 class="card-titulo">Envíos a todo el país</h3>
+                    <p class="card-p">Despachamos por <b>Correo Argentino</b> o <b>Andreani</b> a cualquier punto del país.</p>
                 </div>
                 <div class="card-envio">
-                    <i class="card-icon fa-solid fa-motorcycle" aria-hidden="true"></i>
-                    <p class="card-p">Hacemos delivery privado si residís en el área local de <b>CABA</b> / <b>GBA</b>.
-                    </p>
+                    <span class="card-icon"><i class="fa-solid fa-motorcycle" aria-hidden="true"></i></span>
+                    <h3 class="card-titulo">Delivery en CABA / GBA</h3>
+                    <p class="card-p">Si estás en <b>CABA</b> o <b>GBA</b>, te lo llevamos con delivery privado.</p>
                 </div>
                 <div class="card-envio">
-                    <i class="card-icon fa-solid fa-shop" aria-hidden="true"></i>
-                    <p class="card-p">Disponemos de nuestras oficinas ubicadas en <b>CABA</b> para retiros.
-                    </p>
+                    <span class="card-icon"><i class="fa-solid fa-shop" aria-hidden="true"></i></span>
+                    <h3 class="card-titulo">Retiro en oficina</h3>
+                    <p class="card-p">Podés retirar tu compra en nuestras oficinas de <b>CABA</b>.</p>
                 </div>
             </div>
         </section>
@@ -467,7 +460,7 @@
 
     <script src="./js/config.js?v=11"></script>
     <script src="./js/global.js?v=13"></script>
-    <script src="./js/index.js?v=12"></script>
+    <script src="./js/index.js?v=13"></script>
     <!-- Decoración navideña (quitar después de las fiestas, junto con css/navidad.css) -->
     <script src="./js/navidad.js?v=8"></script>
 </body>

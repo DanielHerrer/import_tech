@@ -25,7 +25,7 @@
             <div class="producto-info">
                 <h3 class="title-card">${prod.nombre}</h3>
                 <p class="subtitle-card">${prod.marca} · ${prod.categoria}</p>
-                <a class="btn-card">Ver más</a>
+                <span class="btn-card">Ver más <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
             </div>
         `;
 

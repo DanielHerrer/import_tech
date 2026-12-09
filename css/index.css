@@ -484,45 +484,9 @@ body {
   font-weight: lighter;
 }
 
-.btn-card {
-  display: flex;
-  justify-self: end;
-  padding: 7px 25px;
-  border-radius: 15px;
-  border: none;
-  background-color: #e5b2ec;
-  cursor: pointer;
-  font-size: 0.85rem;
-}
-
-.btn-card:hover {
-  background-color: #cd7fec;
-  color: #fff;
-  transition: 0.2s ease;
-}
-
 .productos-ver {
   display: flex;
   justify-content: center;
-}
-
-.productos-ver .btn-productos {
-  text-decoration: none;
-  background-color: #cd7fec;
-  color: #ffffff;
-  padding: 15px 50px;
-  font-size: 1rem;
-  margin: 3em 0 0 0;
-  border: 2px solid white;
-  border-radius: 50px;
-}
-
-.productos-ver .btn-productos:hover {
-  transition: 0.2s;
-  font-weight: bold;
-  background-color: #cd47df;
-  color: #fff;
-  transform: scale(1.05);
 }
 
 /* TITULOS CON LINEAS _____________________________ */
@@ -539,150 +503,29 @@ body {
   margin: 1.5em 0 0.5em 0;
 }
 
+/* Líneas que se desvanecen hacia los bordes y terminan en un puntito junto al texto */
 .titulo-lineas::before,
 .titulo-lineas::after {
   content: '';
   flex: 1;
-  height: 2px;
-  background-color: #fff;
+  height: 8px;
+  background:
+    radial-gradient(circle, #fff 0 3px, transparent 3.5px) right center / 8px 8px no-repeat,
+    linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.9) 85%) left center / calc(100% - 12px) 2px no-repeat;
+}
+
+.titulo-lineas::after {
+  transform: scaleX(-1);
 }
 
 .titulo-lineas span {
   white-space: nowrap;
   /* para que no se corte en varias líneas */
   padding: 0 0.5rem;
-  /* font-weight: bold; */
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 14px rgba(40, 10, 90, 0.35);
 }
-
-/* PAGOS __________________________________________*/
-
-.pagos {
-  padding: 2em 12.5em;
-}
-
-.pagos-div {
-  display: flex;
-  justify-content: space-between;
-  background-color: #fff;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-  border-radius: 10px;
-  padding: 4em 4em 4em 2.5em;
-}
-
-.pagos-1 {
-  /* width: 60%; */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  align-self: center;
-  justify-content: flex-start;
-  gap: 0.3em;
-  padding: 0 2em 0 2em;
-}
-
-.pagos-2 {
-  /* width: 38%; */
-  display: flex;
-  flex-direction: column;
-  gap: 0.3em;
-
-  border-left: 1px solid #222;
-  padding-left: 1em;
-  padding: 0 2em 0 5.5em;
-}
-
-.pagos-item {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: start;
-  gap: 2.5em;
-}
-
-.pagos-item .item-icon {
-  display: flex;
-  justify-content: center;
-}
-
-.pagos-item .item-icon i {
-  font-size: 3rem;
-  color: #2f3e68;
-}
-
-.pagos-item .item-text {
-  font-size: 1.4rem;
-}
-
-.pagos-item .item-img {
-  /* width: 100%; */
-  height: 3em;
-  border: 1px solid #bbbbbb;
-  border-radius: 3px;
-  padding: 4px;
-}
-
-/* POR QUÉ ELEGIRNOS, MOTIVOS CARDS ___________________________*/
-.motivos {
-  padding: 2em 15em 2em 15em;
-  text-align: center;
-}
-
-.motivos-div {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(1, 1fr);
-  gap: 1em;
-}
-
-.card-motivo {
-  background-color: #fff;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-  border-radius: 8px;
-  /* height: 20em; */
-  padding: 2em 1.5em 2.5em 1.5em;
-}
-
-.card-icon {
-  font-size: 5.5rem;
-  margin: 0.2em 0 0.4em 0;
-  color: #2f3e68;
-}
-
-/* ENVIOS _________________________________________ */
-
-.envios {
-  padding: 2em 0 5em 0;
-  /* padding: 1.5em 15em 5em 15em; */
-  text-align: center;
-  margin-bottom: 3em;
-}
-
-.envios-div {
-  background-color: #fff;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(1, 1fr);
-  gap: 0.5em;
-  padding: 1em 15em 0.5em 15em;
-}
-
-.card-envio {
-  padding: 2em 1.5em 3em 1.5em;
-}
-
-/* YA ESTA IMPLICITO ARRIBA */
-.card-envio .card-icon {
-  font-size: 6rem;
-  margin: 0.2em 0 0.4em 0;
-  color: #2f3e68;
-}
-
-.card-envio .card-p {
-  font-size: 1.1em;
-}
-
-
 
 /* RESPONSIVE CSS */
 /* -------------------------------------------------------------------------------------------------------------------- */
@@ -799,32 +642,6 @@ body {
     margin: 1em 0 0.5em 0;
   }
 
-  /* POR QUÉ ELEGIRNOS, MOTIVOS CARDS __________________*/
-  .motivos {
-    padding: 1.5em 3em 3em 3em;
-    text-align: center;
-    margin-bottom: 3em;
-  }
-
-  .motivos-div {
-    display: grid;
-    grid-template-columns: repeat(1, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    gap: 1em;
-  }
-
-  .card-motivo {
-    font-size: 0.9rem;
-
-    border-radius: 10px;
-    padding: 1em 1.25em 1.75em 1.25em;
-  }
-
-  .card-icon {
-    font-size: 6rem;
-    margin: 0.2em 0 0.4em 0;
-  }
-
   /* CATEGORIAS _______________________________ */
   .categorias {
     padding: 40px 40px;
@@ -892,115 +709,6 @@ body {
   .producto-card .subtitle-card {
     margin-bottom: 1em;
     font-size: 0.5rem;
-  }
-
-  .producto-card .btn-card {
-    padding: 7px 25px;
-    border-radius: 15px;
-    font-size: 0.55rem;
-  }
-
-  /* ver todos los productos */
-  .productos-ver .btn-productos {
-    padding: 15px 50px;
-    font-size: 0.75rem;
-    margin: 3em 0 0 0;
-    border-radius: 5px;
-  }
-
-  /* PAGOS ________________________________*/
-  .pagos {
-    padding: 1.25em 1em 3em 1em;
-  }
-
-  .pagos-div {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-
-    border-radius: 15px;
-    padding: 2.5em;
-  }
-
-  .pagos-1 {
-    /* width: 60%; */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    align-self: center;
-
-    justify-content: start;
-    gap: 0.3em;
-
-    padding: 0 0em 2em 0em;
-  }
-
-  .pagos-2 {
-    /* width: 100%; */
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.3em;
-
-    border-left: 0;
-
-    border-top: 1px solid #222;
-
-    padding: 2.1em 0em 0 0em;
-  }
-
-  .pagos-1 .pagos-item {
-    justify-content: start;
-    gap: 1em;
-  }
-
-  .pagos-2 .pagos-item {
-    width: fit-content;
-  }
-
-  .pagos-item .item-icon i {
-    font-size: 2rem;
-  }
-
-  .pagos-item .item-text {
-    font-size: 1rem;
-  }
-
-  .pagos-item .item-img {
-    height: 3em;
-  }
-
-  /* ENVIOS ______________________________ */
-
-  .envios {
-    padding: 0 0;
-    /* padding: 1.5em 15em 5em 15em; */
-    text-align: center;
-    margin-bottom: 3em;
-  }
-
-  .envios-div {
-    background-color: #fff;
-    display: grid;
-    grid-template-columns: repeat(1, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    gap: 0;
-    padding: 0.5em 1em 1.65em 1em;
-    margin: 2.15em 0 5em 0;
-  }
-
-  .card-envio {
-    padding: 0.75em 1.5em;
-  }
-
-  .card-envio .card-icon {
-    font-size: 6rem;
-    color: #2f3e68;
-  }
-
-  .card-envio .card-p {
-    font-size: 0.9em;
   }
 
 }
@@ -1131,152 +839,12 @@ body {
     font-size: 0.55rem;
   }
 
-  .producto-card .btn-card {
-    padding: 7px 25px;
-    border-radius: 15px;
-    font-size: 0.7rem;
-  }
-
-  .productos-ver .btn-productos {
-    padding: 15px 50px;
-    font-size: 1rem;
-    margin: 2.75em 0 0 0;
-    border-radius: 5px;
-  }
-
   /* TITULOS CON LINEAS __________________________________ */
   .titulo-lineas {
     font-size: 2.25rem;
     gap: 1rem;
     /* espacio entre el texto y las líneas */
     margin: 1em 0 0.5em 0;
-  }
-
-  /* PAGOS ________________________________*/
-
-  .pagos {
-    padding: 1.25em 1em 3em 1em;
-  }
-
-  .pagos-div {
-    display: flex;
-    flex-direction: column;
-
-    justify-content: space-between;
-    border-radius: 15px;
-    padding: 2.5em;
-  }
-
-  .pagos-1 {
-    /* width: 60%; */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    align-self: center;
-
-    justify-content: start;
-    gap: 0.3em;
-
-    padding: 0 1em 2.25em 1em;
-  }
-
-  .pagos-2 {
-    /* width: 100%; */
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.3em;
-
-    border-left: 0;
-
-    border-top: 1px solid #222;
-
-    padding: 2.25em 2em 0 2em;
-  }
-
-  .pagos-1 .pagos-item {
-    justify-content: start;
-    gap: 2em;
-  }
-
-  .pagos-2 .pagos-item {
-    width: fit-content;
-  }
-
-  .pagos-item .item-icon {
-    display: flex;
-    justify-content: center;
-    /* padding: 0 3em; */
-  }
-
-  .pagos-item .item-icon i {
-    font-size: 2.25rem;
-  }
-
-  .pagos-item .item-text {
-    font-size: 1rem;
-  }
-
-  .pagos-item .item-img {
-    height: 3em;
-  }
-
-  /* POR QUÉ ELEGIRNOS, MOTIVOS CARDS ___________________*/
-  .motivos {
-    padding: 1.5em 1em 2em 1em;
-    text-align: center;
-    margin-bottom: 3em;
-  }
-
-  .motivos-div {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(1, 1fr);
-    gap: 1em;
-  }
-
-  .card-motivo {
-    border-radius: 10px;
-    padding: 2em 1.5em 2.5em 1.5em;
-    font-size: 0.8rem;
-  }
-
-  .card-icon {
-    font-size: 5rem;
-    margin: 0.2em 0 0.4em 0;
-  }
-
-  /* ENVIOS _______________________________________ */
-  .envios {
-    padding: 0 0;
-    /* padding: 1.5em 15em 5em 15em; */
-    text-align: center;
-    margin-bottom: 3em;
-  }
-
-  .envios-div {
-    background-color: #fff;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(1, 1fr);
-    gap: 0.25em;
-    padding: 1em 2em 2em 2em;
-    margin: 3em 0 5em 0;
-  }
-
-  .card-envio {
-    padding: 1.5em 0.5em;
-    font-size: 0.8rem;
-  }
-
-  .card-envio .card-icon {
-    font-size: 6rem;
-    color: #2f3e68;
-  }
-
-  .card-envio .card-p {
-    font-size: 1.1em;
   }
 
 }
@@ -1355,19 +923,6 @@ body {
     font-size: 0.6rem;
   }
 
-  .producto-card .btn-card {
-    padding: 7px 25px;
-    border-radius: 15px;
-    font-size: 0.75rem;
-  }
-
-  .productos-ver .btn-productos {
-    padding: 15px 50px;
-    font-size: 1rem;
-    margin: 4em 0 0 0;
-    border-radius: 5px;
-  }
-
   /* TITULOS CON LINEAS __________________________________ */
   .titulo-lineas {
     font-size: 2.25rem;
@@ -1376,133 +931,497 @@ body {
     margin: 1em 0 0.5em 0;
   }
 
-  /* PAGOS _____________________________*/
-  .pagos {
-    padding: 2em 2.5em;
-  }
-
-  .pagos-div {
-    display: flex;
-    /* flex-direction: column; */
-
-    justify-content: space-between;
-    border-radius: 15px;
-    padding: 2.5em;
-  }
-
-  .pagos-1 {
-    /* width: 60%; */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    align-self: center;
-
-    justify-content: start;
-    gap: 0.3em;
-
-    padding: 1em 2.5em 1em 1.5em;
-  }
-
-  .pagos-1 .pagos-item {
-    justify-content: start;
-    gap: 2em;
-  }
-
-  .pagos-2 {
-    /* width: 100%; */
-    display: flex;
-    flex-direction: column;
-    gap: 0.3em;
-
-    /* border-left: 0; */
-
-    border-left: 1px solid #222;
-
-    padding: 2em 2.5em 2em 4em;
-  }
-
-  .pagos-2 .pagos-item {
-    justify-content: center;
-  }
-
-  .pagos-item .item-icon {
-    display: flex;
-    justify-content: center;
-  }
-
-  .pagos-item .item-icon i {
-    font-size: 3em;
-  }
-
-  .pagos-item .item-text {
-    font-size: 1rem;
-  }
-
-  .pagos-item .item-img {
-    height: 2.75em;
-  }
-
-  /* POR QUÉ ELEGIRNOS, MOTIVOS CARDS _______________________*/
-  .motivos {
-    padding: 1.5em 2em 2em 2em;
-    text-align: center;
-    margin-bottom: 3em;
-  }
-
-  .motivos-div {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(1, 1fr);
-    gap: 1em;
-  }
-
-  .card-motivo {
-    border-radius: 10px;
-    padding: 2em 1.5em 2.5em 1.5em;
-    font-size: 0.85rem;
-  }
-
-  .card-icon {
-    font-size: 6rem;
-    margin: 0.2em 0 0.4em 0;
-  }
-
-  /* ENVIOS __________________________ */
-
-  .envios {
-    padding: 0 0;
-    /* padding: 1.5em 15em 5em 15em; */
-    text-align: center;
-    margin-bottom: 3em;
-  }
-
-  .envios-div {
-    background-color: #fff;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(1, 1fr);
-    gap: 0.25em;
-    padding: 1em 2em 2em 2em;
-    margin: 3em 0 5em 0;
-  }
-
-  .card-envio {
-    padding: 1.5em 0.75em;
-    font-size: 0.85rem;
-  }
-
-  .card-envio .card-icon {
-    font-size: 6rem;
-    color: #2f3e68;
-  }
-
-  .card-envio .card-p {
-    font-size: 1.1em;
-  }
-
 }
 
 /* ---------------------------------------------------------------------------------------------------- */
 
 /* 6. Escritorio */
 @media (min-width: 992px) {}
+
+/* MÉTODOS DE PAGO · POR QUÉ ELEGIRNOS · ENVÍOS __________________________________
+   Misma estructura de siempre (caja de pagos en 2 columnas, 3 tarjetas de
+   motivos y franja blanca de envíos), con un estilo común:
+   íconos dentro de una "insignia" con el degradado violeta de la marca. */
+
+.pagos,
+.motivos,
+.envios {
+  --violeta: #7B2EE7;
+  --violeta-claro: #d445ff;
+  --tinta: #1d1d1f;
+  --gris: #5f5f6b;
+}
+
+/* Insignia de ícono (compartida) */
+.card-icon,
+.pagos-item .item-icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  color: #fff;
+  background: linear-gradient(135deg, var(--violeta), var(--violeta-claro));
+  box-shadow: 0 8px 18px rgba(123, 46, 231, 0.3);
+}
+
+.card-icon {
+  width: 76px;
+  height: 76px;
+  margin-bottom: 18px;
+  font-size: 2rem;
+  border-radius: 22px;
+  transition: transform 0.25s ease;
+}
+
+.card-titulo {
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+.card-p {
+  max-width: 30ch;
+  margin: 0 auto;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--gris);
+}
+
+.card-p b {
+  color: var(--tinta);
+}
+
+/* PAGOS _______________________________________ */
+.pagos {
+  padding: 2em max(24px, calc((100% - 1000px) / 2)) 1em;
+}
+
+.pagos-div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 18px 40px rgba(30, 10, 60, 0.25);
+  overflow: hidden;
+}
+
+.pagos-1,
+.pagos-2 {
+  padding: 36px 40px 40px;
+}
+
+.pagos-2 {
+  background: #faf8fe;
+  border-left: 1px solid #efeaf7;
+}
+
+.pagos-subtitulo {
+  margin-bottom: 18px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--violeta);
+}
+
+.pagos-lista {
+  list-style: none;
+}
+
+/* pagos directos: filas con ícono + texto */
+.pagos-1 .pagos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pagos-1 .pagos-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 14px 10px 10px;
+  border: 1px solid #efeaf7;
+  border-radius: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pagos-1 .pagos-item:hover {
+  border-color: #d9c7f7;
+  box-shadow: 0 6px 16px rgba(123, 46, 231, 0.1);
+}
+
+.pagos-item .item-icon {
+  width: 46px;
+  height: 46px;
+  font-size: 1.25rem;
+  border-radius: 13px;
+  box-shadow: 0 6px 12px rgba(123, 46, 231, 0.25);
+}
+
+.pagos-item .item-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+/* billeteras: logos en fichas parejas */
+.pagos-2 .pagos-lista {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.pagos-2 .pagos-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 64px;
+  background: #fff;
+  border: 1px solid #ebe6f3;
+  border-radius: 14px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.pagos-2 .pagos-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(30, 10, 60, 0.1);
+}
+
+.pagos-item .item-img {
+  max-width: 75%;
+  max-height: 34px;
+  object-fit: contain;
+}
+
+/* con 2 columnas, el último logo suelto ocupa la fila entera (centrado) */
+.pagos-2 .pagos-item:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* POR QUÉ ELEGIRNOS _____________________________ */
+.motivos {
+  padding: 2em max(24px, calc((100% - 1000px) / 2)) 1em;
+  text-align: center;
+}
+
+.motivos-div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card-motivo {
+  position: relative;
+  padding: 36px 24px 32px;
+  background-color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(30, 10, 60, 0.2);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* filete de color arriba */
+.card-motivo::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--violeta), var(--violeta-claro));
+}
+
+.card-motivo:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(30, 10, 60, 0.28);
+}
+
+.card-motivo:hover .card-icon,
+.card-envio:hover .card-icon {
+  transform: scale(1.06) rotate(-4deg);
+}
+
+/* ENVÍOS ________________________________________ */
+.envios {
+  margin-bottom: 3em;
+  padding: 2em 0 5em;
+  text-align: center;
+}
+
+.envios-div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 48px max(24px, calc((100% - 1000px) / 2));
+  background-color: #fff;
+  box-shadow: 0 12px 30px rgba(30, 10, 60, 0.2);
+}
+
+.card-envio {
+  padding: 8px 28px;
+}
+
+/* divisor fino entre columnas */
+.card-envio + .card-envio {
+  border-left: 1px solid #efeaf7;
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+  .motivos-div {
+    gap: 14px;
+  }
+
+  .card-motivo {
+    padding: 30px 16px 26px;
+  }
+
+  .card-envio {
+    padding: 8px 16px;
+  }
+
+  .pagos-1,
+  .pagos-2 {
+    padding: 30px 26px 32px;
+  }
+}
+
+/* Celular y tablet chica: todo apilado */
+@media (max-width: 767px) {
+  .pagos,
+  .motivos {
+    padding: 1.25em calc(16px + var(--navidad-ancho, 0px)) 1em;
+  }
+
+  .pagos-div {
+    grid-template-columns: 1fr;
+  }
+
+  .pagos-2 {
+    border-left: none;
+    border-top: 1px solid #efeaf7;
+  }
+
+  .pagos-2 .pagos-lista {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .pagos-2 .pagos-item:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .motivos-div {
+    grid-template-columns: 1fr;
+  }
+
+  /* motivos en celu: ícono al costado, más compacto */
+  .card-motivo {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 16px;
+    align-items: center;
+    padding: 20px 20px;
+    text-align: left;
+  }
+
+  .card-motivo .card-icon {
+    grid-row: span 2;
+    width: 58px;
+    height: 58px;
+    margin: 0;
+    font-size: 1.5rem;
+    border-radius: 18px;
+  }
+
+  .card-motivo .card-titulo {
+    margin-bottom: 2px;
+  }
+
+  .card-motivo .card-p {
+    max-width: none;
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .envios {
+    padding: 0;
+  }
+
+  .envios-div {
+    grid-template-columns: 1fr;
+    padding: 12px calc(20px + var(--navidad-ancho, 0px));
+    margin: 1.5em 0 5em;
+  }
+
+  .card-envio {
+    padding: 26px 8px;
+  }
+
+  .card-envio + .card-envio {
+    border-left: none;
+    border-top: 1px solid #efeaf7;
+  }
+}
+
+@media (max-width: 575px) {
+  .pagos-1,
+  .pagos-2 {
+    padding: 24px 18px 26px;
+  }
+
+  .pagos-2 .pagos-lista {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .pagos-2 .pagos-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .pagos-2 .pagos-item {
+    height: 56px;
+  }
+
+  .pagos-item .item-text {
+    font-size: 0.98rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-motivo,
+  .card-icon,
+  .pagos-2 .pagos-item {
+    transition: none;
+  }
+
+  .card-motivo:hover,
+  .pagos-2 .pagos-item:hover {
+    transform: none;
+  }
+}
+
+/* BOTONES DE "PRODUCTOS DESTACADOS" ____________________________________________
+   "Ver más": pastilla lila con flecha; al pasar por la tarjeta se llena con el
+   degradado de la marca y la flecha avanza (toda la tarjeta es clickeable).
+   "Ver todos los productos": botón principal con degradado y brillo. */
+
+/* La tarjeta se estira como columna para que "Ver más" quede siempre
+   en la esquina inferior derecha, aunque el nombre ocupe 1 o 2 líneas */
+.producto-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.producto-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.btn-card {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-end;
+  margin-top: auto;
+  gap: 6px;
+  padding: 7px 16px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #7B2EE7;
+  background: #f3ebfe;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.btn-card i {
+  font-size: 0.75em;
+  transition: transform 0.2s;
+}
+
+.producto-card:hover .btn-card {
+  color: #fff;
+  background: linear-gradient(90deg, #7B2EE7, #d445ff);
+  box-shadow: 0 6px 14px rgba(123, 46, 231, 0.35);
+}
+
+.producto-card:hover .btn-card i {
+  transform: translateX(3px);
+}
+
+.productos-ver .btn-productos {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 3em;
+  padding: 15px 44px;
+  overflow: hidden;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(90deg, #7B2EE7, #d445ff);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  box-shadow: 0 12px 28px rgba(123, 46, 231, 0.45);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* brillo que cruza el botón al pasar el mouse */
+.productos-ver .btn-productos::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
+}
+
+.productos-ver .btn-productos:hover,
+.productos-ver .btn-productos:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(123, 46, 231, 0.55);
+}
+
+.productos-ver .btn-productos:hover::after {
+  left: 120%;
+}
+
+.productos-ver .btn-productos:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 991px) {
+  .btn-card {
+    padding: 6px 13px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 575px) {
+  .btn-card {
+    gap: 4px;
+    padding: 5px 10px;
+    font-size: 0.62rem;
+  }
+
+  .productos-ver .btn-productos {
+    margin-top: 2.25em;
+    padding: 13px 32px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-card,
+  .btn-card i,
+  .productos-ver .btn-productos,
+  .productos-ver .btn-productos::after {
+    transition: none;
+  }
+}
