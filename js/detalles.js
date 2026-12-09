@@ -257,8 +257,23 @@
                 migaCategoria.href = `productos.html?categoria=${encodeURIComponent(producto.categoria)}`;
 
                 document.querySelector(".title-producto").textContent = nombreCompleto(version);
-                document.querySelector(".subtitle-producto").textContent =
-                    `${producto.marca} · ${producto.categoria}`;
+                // "MARCA · CATEGORÍA": cada parte lleva al catálogo ya filtrado
+                // (la marca, dentro de su categoría, como el chip con marca)
+                const cat = encodeURIComponent(producto.categoria);
+                const enlace = (texto, href, titulo) => {
+                    const a = document.createElement("a");
+                    a.textContent = texto;
+                    a.href = href;
+                    a.title = titulo;
+                    return a;
+                };
+                document.querySelector(".subtitle-producto").replaceChildren(
+                    enlace(producto.marca, `productos.html?categoria=${cat}&marca=${encodeURIComponent(producto.marca)}`,
+                        `Ver más productos ${producto.marca} en ${producto.categoria}`),
+                    " · ",
+                    enlace(producto.categoria, `productos.html?categoria=${cat}`,
+                        `Ver todos los productos de ${producto.categoria}`)
+                );
                 document.title =
                     `${nombreCompleto(version)} · Import Tech BA | Celulares y Tecnología en Argentina`;
                 window.tituloProducto = document.title;

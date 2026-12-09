@@ -391,6 +391,26 @@
   color: #7B2EE7;
 }
 
+/* marca y categoría llevan al catálogo filtrado */
+.subtitle-producto a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.subtitle-producto a:hover,
+.subtitle-producto a:focus-visible {
+  color: #5a1fb0;
+  border-bottom-color: currentColor;
+}
+
+.subtitle-producto a:focus-visible {
+  outline: 2px solid #d445ff;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 .title-producto {
   margin: 6px 0 14px;
   font-size: 1.75rem;
