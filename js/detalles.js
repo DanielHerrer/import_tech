@@ -1,6 +1,8 @@
 /* =====================================================================
    detalles.js — Página de detalle de producto
-   (galería con modal, zoom, swipe, versiones, JSON-LD, relacionados)
+   (galería con miniaturas, flechas, swipe y modal; zoom; versiones;
+    botones de compra por WhatsApp; barra de compra fija en celular;
+    JSON-LD; productos relacionados)
 
    Requiere config.js cargado antes (usa el objeto IT).
    ===================================================================== */
@@ -11,118 +13,184 @@
     document.addEventListener("DOMContentLoaded", async () => {
 
         /* ===========================================================
-           MODAL GALERÍA DE FOTOS
+           ESTADO DE LA GALERÍA
            =========================================================== */
-        let imagenesActuales = [];
-        let imgIndex = 0;
+        const galeria = {
+            fotos: [],   // fotos de la versión elegida (máx. 4)
+            indice: 0    // foto que se ve en grande
+        };
 
+        const img1 = document.querySelector(".img-1");
+        const mainImg = document.getElementById("img-main");
+        const miniaturas = document.getElementById("miniaturas");
+        const contador = document.getElementById("galeria-contador");
+        const flechaAnt = img1.querySelector(".galeria-flecha.anterior");
+        const flechaSig = img1.querySelector(".galeria-flecha.siguiente");
+
+        // Muestra en grande la foto i y marca su miniatura
+        function verFoto(i) {
+            const total = galeria.fotos.length;
+            if (!total) return;
+            galeria.indice = (i + total) % total;
+
+            const actual = galeria.fotos[galeria.indice];
+            // si esta foto falla, global.js prueba con las demás
+            mainImg.dataset.respaldo = galeria.fotos
+                .filter((_, j) => j !== galeria.indice)
+                .map(encodeURIComponent)
+                .join(" ");
+            mainImg.src = actual;
+
+            miniaturas.querySelectorAll(".sub-img").forEach((m, j) => {
+                m.classList.toggle("activa", j === galeria.indice);
+                m.setAttribute("aria-current", j === galeria.indice ? "true" : "false");
+            });
+
+            contador.textContent = total > 1 ? `${galeria.indice + 1} / ${total}` : "";
+        }
+
+        function armarGaleria(imagenes) {
+            galeria.fotos = (imagenes || []).filter(Boolean).slice(0, 4);
+            galeria.indice = 0;
+
+            miniaturas.innerHTML = "";
+            galeria.fotos.forEach((url, i) => {
+                const boton = document.createElement("button");
+                boton.type = "button";
+                boton.className = "sub-img";
+                boton.setAttribute("aria-label", `Ver foto ${i + 1}`);
+                const img = document.createElement("img");
+                img.src = url;
+                img.alt = "";
+                img.loading = "lazy";
+                boton.appendChild(img);
+                boton.addEventListener("click", () => verFoto(i));
+                boton.addEventListener("mouseenter", () => verFoto(i)); // en PC, pasar el mouse ya la muestra
+                miniaturas.appendChild(boton);
+            });
+
+            const varias = galeria.fotos.length > 1;
+            flechaAnt.hidden = !varias;
+            flechaSig.hidden = !varias;
+            miniaturas.hidden = !varias;
+
+            if (galeria.fotos.length) {
+                verFoto(0);
+            } else {
+                mainImg.src = IT.IMG_NO_DISPONIBLE;
+                contador.textContent = "";
+            }
+        }
+
+        flechaAnt.addEventListener("click", (e) => { e.stopPropagation(); verFoto(galeria.indice - 1); });
+        flechaSig.addEventListener("click", (e) => { e.stopPropagation(); verFoto(galeria.indice + 1); });
+
+        /* ===========================================================
+           MODAL GALERÍA DE FOTOS (pantalla completa)
+           =========================================================== */
         const divOverlay = document.getElementById("divOverlay");
         const imgOverlay = document.getElementById("imgOverlay");
         const modalImg = document.getElementById("modalImg");
         const closeImgModal = document.getElementById("closeImgModal");
         const btnPrev = divOverlay.querySelector(".prev");
         const btnNext = divOverlay.querySelector(".next");
+        let modalIndex = 0;
 
-        function abrirModalImagenes(imagenes, index = 0) {
+        const modalAbierto = () => divOverlay.style.display === "block";
+
+        function abrirModal(index = 0) {
+            if (!galeria.fotos.length) return;
             divOverlay.style.display = "block";
-            imagenesActuales = imagenes.filter(Boolean).slice(0, 4);
-            imgIndex = index;
-            modalImg.src = imagenesActuales[imgIndex];
+            modalIndex = index;
+            modalImg.src = galeria.fotos[modalIndex];
 
-            const mostrarFlechas = imagenesActuales.length > 1 ? "block" : "none";
+            const mostrarFlechas = galeria.fotos.length > 1 ? "block" : "none";
             btnPrev.style.display = mostrarFlechas;
             btnNext.style.display = mostrarFlechas;
         }
 
-        function cambiarImagen(dir) {
+        function cerrarModal() {
+            divOverlay.style.display = "none";
+            verFoto(modalIndex); // al cerrar, queda en grande la última que se miró
+        }
+
+        function cambiarImagenModal(dir) {
             modalImg.classList.add("fade");
             setTimeout(() => {
-                imgIndex += dir;
-                if (imgIndex < 0) imgIndex = imagenesActuales.length - 1;
-                if (imgIndex >= imagenesActuales.length) imgIndex = 0;
-                modalImg.src = imagenesActuales[imgIndex];
+                const total = galeria.fotos.length;
+                modalIndex = (modalIndex + dir + total) % total;
+                modalImg.src = galeria.fotos[modalIndex];
                 modalImg.classList.remove("fade");
             }, 150);
         }
 
-        btnPrev.addEventListener("click", (e) => {
-            e.stopPropagation();
-            cambiarImagen(-1);
-        });
-
-        btnNext.addEventListener("click", (e) => {
-            e.stopPropagation();
-            cambiarImagen(1);
-        });
-
-        closeImgModal.addEventListener("click", () => {
-            divOverlay.style.display = "none";
-        });
-
+        btnPrev.addEventListener("click", (e) => { e.stopPropagation(); cambiarImagenModal(-1); });
+        btnNext.addEventListener("click", (e) => { e.stopPropagation(); cambiarImagenModal(1); });
+        closeImgModal.addEventListener("click", cerrarModal);
         imgOverlay.addEventListener("click", (e) => {
-            if (e.target === imgOverlay) divOverlay.style.display = "none";
+            if (e.target === imgOverlay) cerrarModal();
         });
 
-        // Swipe en mobile
-        let startX = 0;
+        // Swipe en el modal
+        let modalStartX = 0;
         modalImg.addEventListener("touchstart", (e) => {
-            startX = e.touches[0].clientX;
+            modalStartX = e.touches[0].clientX;
         }, { passive: true });
-
         modalImg.addEventListener("touchend", (e) => {
-            const endX = e.changedTouches[0].clientX;
-            const diff = startX - endX;
-            if (Math.abs(diff) > 50) cambiarImagen(diff > 0 ? 1 : -1);
+            const diff = modalStartX - e.changedTouches[0].clientX;
+            if (Math.abs(diff) > 50) cambiarImagenModal(diff > 0 ? 1 : -1);
         });
 
-        // Teclado (← → ESC)
+        // Teclado: ← → en la galería o el modal, ESC cierra el modal
         document.addEventListener("keydown", (e) => {
-            if (divOverlay.style.display !== "block") return;
-            if (e.key === "ArrowRight") cambiarImagen(1);
-            if (e.key === "ArrowLeft") cambiarImagen(-1);
-            if (e.key === "Escape") divOverlay.style.display = "none";
+            if (modalAbierto()) {
+                if (e.key === "ArrowRight") cambiarImagenModal(1);
+                if (e.key === "ArrowLeft") cambiarImagenModal(-1);
+                if (e.key === "Escape") cerrarModal();
+            }
         });
+
+        mainImg.addEventListener("click", () => abrirModal(galeria.indice));
 
         /* ===========================================================
            ZOOM DE LA IMAGEN PRINCIPAL (sigue el puntero / pinch)
            =========================================================== */
-        const img1 = document.querySelector(".img-1");
-        const mainImg = img1.querySelector("img");
-
-        // Estado del pinch (antes eran globales implícitas: bug con "use strict")
         let initialDistance = 0;
         let currentScale = 1;
 
-        const getDistance = (touch1, touch2) =>
-            Math.hypot(touch1.clientX - touch2.clientX, touch1.clientY - touch2.clientY);
+        const getDistance = (t1, t2) => Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
+        const resetZoom = () => {
+            mainImg.style.transformOrigin = "center";
+            mainImg.style.transform = "scale(1)";
+        };
 
-        // Desktop (mouse)
+        // Desktop (mouse): solo sobre la imagen, no sobre las flechas
         img1.addEventListener("mousemove", (e) => {
+            if (e.target !== mainImg) return resetZoom();
             const rect = img1.getBoundingClientRect();
             const x = ((e.clientX - rect.left) / rect.width) * 100;
             const y = ((e.clientY - rect.top) / rect.height) * 100;
             mainImg.style.transformOrigin = `${x}% ${y}%`;
             mainImg.style.transform = "scale(2)";
         });
+        img1.addEventListener("mouseleave", resetZoom);
 
-        img1.addEventListener("mouseleave", () => {
-            mainImg.style.transformOrigin = "center";
-            mainImg.style.transform = "scale(1)";
-        });
-
-        // Mobile (pinch con 2 dedos)
+        // Mobile: pinch con 2 dedos = zoom · deslizar con 1 dedo = cambiar foto
+        let swipeX = null;
         img1.addEventListener("touchstart", (e) => {
             if (e.touches.length === 2) {
                 e.preventDefault();
+                swipeX = null;
                 initialDistance = getDistance(e.touches[0], e.touches[1]);
+            } else if (e.touches.length === 1) {
+                swipeX = e.touches[0].clientX;
             }
         }, { passive: false });
 
         img1.addEventListener("touchmove", (e) => {
             if (e.touches.length === 2) {
                 e.preventDefault();
-                const newDistance = getDistance(e.touches[0], e.touches[1]);
-                const scaleChange = newDistance / initialDistance;
+                const scaleChange = getDistance(e.touches[0], e.touches[1]) / initialDistance;
                 currentScale = Math.min(Math.max(1, scaleChange), 3); // entre 1x y 3x
 
                 const rect = img1.getBoundingClientRect();
@@ -135,9 +203,11 @@
         }, { passive: false });
 
         img1.addEventListener("touchend", (e) => {
-            if (e.touches.length < 2) {
-                mainImg.style.transformOrigin = "center";
-                mainImg.style.transform = "scale(1)";
+            if (e.touches.length < 2) resetZoom();
+            if (swipeX !== null && e.changedTouches.length) {
+                const diff = swipeX - e.changedTouches[0].clientX;
+                if (Math.abs(diff) > 45) verFoto(galeria.indice + (diff > 0 ? 1 : -1));
+                swipeX = null;
             }
         });
 
@@ -146,114 +216,99 @@
            =========================================================== */
         const params = new URLSearchParams(window.location.search);
         const productId = params.get("id");
-        if (!productId) return; // sin id, no hay nada que mostrar
 
-        // Canonical dinámico según el producto
-        const urlProducto =
-            `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(productId)}`;
-
-        let canonical = document.querySelector('link[rel="canonical"]');
-
-        if (!canonical) {
-            canonical = document.createElement("link");
-            canonical.rel = "canonical";
-            document.head.appendChild(canonical);
-        }
-
-        canonical.href = urlProducto;
-
-        // Open Graph
-        const ogUrl = document.querySelector('meta[property="og:url"]');
-
-        if (ogUrl) {
-            ogUrl.setAttribute("content", urlProducto);
+        // Canonical y og:url dinámicos según el producto
+        if (productId) {
+            const urlProducto =
+                `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(productId)}`;
+            let canonical = document.querySelector('link[rel="canonical"]');
+            if (!canonical) {
+                canonical = document.createElement("link");
+                canonical.rel = "canonical";
+                document.head.appendChild(canonical);
+            }
+            canonical.href = urlProducto;
+            const ogUrl = document.querySelector('meta[property="og:url"]');
+            if (ogUrl) ogUrl.setAttribute("content", urlProducto);
         }
 
         let producto = null;
+        let versionActual = null;
 
         try {
             const productos = await IT.cargarCatalogo();
-            producto = productos.find((p) => p.id === productId);
+            producto = productId ? productos.find((p) => p.id === productId) : null;
 
             if (!producto) {
-                console.error("Producto no encontrado");
+                mostrarNoEncontrado();
                 return;
             }
 
+            const nombreCompleto = (version) => `${producto.nombre} ${version.nombre_version}`.trim();
+
             /* ----------- Actualiza la vista según la versión elegida ----------- */
             function mostrarVersion(version) {
-                // Datos generales
+                versionActual = version;
+
+                // Textos
                 document.querySelector(".breadcrumb-active").textContent = producto.nombre;
-                document.querySelector(".title-producto").textContent =
-                    `${producto.nombre} ${version.nombre_version}`;
+                const migaCategoria = document.getElementById("breadcrumb-categoria");
+                migaCategoria.textContent = producto.categoria;
+                migaCategoria.href = `productos.html?categoria=${encodeURIComponent(producto.categoria)}`;
+
+                document.querySelector(".title-producto").textContent = nombreCompleto(version);
                 document.querySelector(".subtitle-producto").textContent =
                     `${producto.marca} · ${producto.categoria}`;
                 document.title =
-                    `${producto.nombre} ${version.nombre_version} · Import Tech BA | Celulares y Tecnología en Argentina`;
+                    `${nombreCompleto(version)} · Import Tech BA | Celulares y Tecnología en Argentina`;
                 window.tituloProducto = document.title;
 
-                // Imagen principal
-                const imgPrincipal = document.querySelector(".img-1 img");
-                imgPrincipal.dataset.respaldo = IT.respaldoImagenes(version.imagenes);
-                imgPrincipal.src = IT.primeraImagen(version.imagenes);
-                imgPrincipal.onclick = () => abrirModalImagenes(version.imagenes, 0);
+                // Galería
+                mainImg.alt = nombreCompleto(version);
+                armarGaleria(version.imagenes);
 
-                // Sub-imágenes
-                const imgsContainer = document.querySelector(".imgs");
-                imgsContainer.querySelectorAll(".sub-img").forEach((el) => el.remove());
-                version.imagenes.slice(0, 4).forEach((url, i) => {
-                    if (!url) return;
-                    const thumbDiv = document.createElement("div");
-                    thumbDiv.className = `img-${i + 2} sub-img`;
-                    const img = document.createElement("img");
-                    img.src = url;
-                    thumbDiv.appendChild(img);
-                    thumbDiv.addEventListener("click", () => {
-                        imgPrincipal.src = img.src;
-                    });
-                    imgsContainer.appendChild(thumbDiv);
-                });
-
-                // Descripción
+                // Descripción (se recorta si es larga, con botón para expandir)
                 const descContainer = document.querySelector(".descripcion");
                 const descP = document.querySelector(".description-producto");
                 const toggleBtn = document.querySelector(".toggle-descripcion");
 
-                descP.innerHTML = version.descripcion.replace(/\n/g, "<br>");
-                descContainer.classList.remove("expandida");
-                toggleBtn.innerHTML = `Ver descripción completa <i class="fa-regular fa-square-caret-down"></i>`;
+                descP.textContent = version.descripcion || "";
+                descContainer.classList.remove("expandida", "recortada");
+                toggleBtn.setAttribute("aria-expanded", "false");
+                toggleBtn.innerHTML = `Ver descripción completa <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>`;
+
+                requestAnimationFrame(() => {
+                    const larga = descP.scrollHeight > descContainer.clientHeight + 20;
+                    descContainer.classList.toggle("recortada", larga);
+                    toggleBtn.hidden = !larga;
+                });
+
                 toggleBtn.onclick = () => {
                     const expandida = descContainer.classList.toggle("expandida");
+                    toggleBtn.setAttribute("aria-expanded", String(expandida));
                     toggleBtn.innerHTML = expandida
-                        ? `Ver menos <i class="fa-regular fa-square-caret-up"></i>`
-                        : `Ver descripción completa <i class="fa-regular fa-square-caret-down"></i>`;
+                        ? `Ver menos <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>`
+                        : `Ver descripción completa <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>`;
+                    if (!expandida) {
+                        document.querySelector(".descripcion-tarjeta").scrollIntoView({ behavior: "smooth", block: "start" });
+                    }
                 };
 
-                // Tags (stock + colores)
-                const tags = document.querySelector(".tags");
+                // Etiquetas (stock)
+                const tags = document.getElementById("tags-area");
                 tags.innerHTML = "";
-
-                const tagStock = document.createElement("div");
-                tagStock.classList.add("tag");
-                if (version.stock) {
-                    tagStock.innerText = "En stock";
-                    tagStock.style.background = "#75b5ff";
-                    tagStock.style.color = "#073972";
-                } else {
-                    tagStock.innerText = "Sin stock";
-                    tagStock.style.background = "#ff7575";
-                    tagStock.style.color = "#720707";
-                }
+                const tagStock = document.createElement("span");
+                tagStock.className = version.stock ? "tag tag-stock" : "tag tag-sin-stock";
+                tagStock.innerHTML = version.stock
+                    ? `<i class="fa-solid fa-circle-check" aria-hidden="true"></i> En stock`
+                    : `<i class="fa-solid fa-clock" aria-hidden="true"></i> Sin stock · consultá disponibilidad`;
                 tags.appendChild(tagStock);
 
-                if (version.colores.length > 1) {
-                    const tagColores = document.createElement("div");
-                    tagColores.classList.add("tag");
-                    tagColores.innerText = "Varios colores";
-                    tagColores.style.background = "#97ff94";
-                    tagColores.style.color = "#0c3b06";
-                    tags.appendChild(tagColores);
-                }
+                // Barra fija de celular
+                document.getElementById("barra-compra-nombre").textContent = nombreCompleto(version);
+                const barraStock = document.getElementById("barra-compra-stock");
+                barraStock.textContent = version.stock ? "En stock" : "Sin stock";
+                barraStock.classList.toggle("sin", !version.stock);
 
                 // JSON-LD del producto
                 actualizarJsonLd(producto, version);
@@ -265,9 +320,7 @@
                     const node = document.getElementById("product-jsonld");
                     if (!node) return;
                     const base = JSON.parse(node.textContent);
-                    if (product.nombre && version.nombre_version) {
-                        base.name = `${product.nombre} ${version.nombre_version}`;
-                    }
+                    if (product.nombre && version.nombre_version) base.name = nombreCompleto(version);
                     if (version.descripcion) base.description = version.descripcion;
                     if (version.imagenes && version.imagenes.length) base.image = version.imagenes;
                     node.textContent = JSON.stringify(base, null, 2);
@@ -277,61 +330,124 @@
             }
 
             /* ----------- Render de versiones ----------- */
-            const versionesDiv = document.querySelector(".div-versiones");
+            const versionesDiv = document.getElementById("versiones-list");
             versionesDiv.innerHTML = "";
 
-            producto.versiones.reverse().forEach((version, index) => {
-                const versionDiv = document.createElement("div");
-                versionDiv.classList.add("version");
-                if (index === 0) versionDiv.classList.add("v-on"); // primera por defecto
-                versionDiv.textContent = version.nombre_version;
-                versionDiv.title = `${producto.nombre} ${version.nombre_version}`;
+            const versiones = [...producto.versiones].reverse(); // la más nueva primero
+            versiones.forEach((version, index) => {
+                const boton = document.createElement("button");
+                boton.type = "button";
+                boton.className = "version";
+                boton.setAttribute("role", "listitem");
+                boton.textContent = version.nombre_version;
+                boton.title = nombreCompleto(version);
+                if (!version.stock) boton.classList.add("sin-stock");
+                if (index === 0) boton.classList.add("v-on"); // primera por defecto
+                boton.setAttribute("aria-pressed", index === 0 ? "true" : "false");
 
-                versionDiv.addEventListener("click", () => {
-                    versionesDiv.querySelectorAll(".version").forEach((v) => v.classList.remove("v-on"));
-                    versionDiv.classList.add("v-on");
+                boton.addEventListener("click", () => {
+                    versionesDiv.querySelectorAll(".version").forEach((v) => {
+                        v.classList.remove("v-on");
+                        v.setAttribute("aria-pressed", "false");
+                    });
+                    boton.classList.add("v-on");
+                    boton.setAttribute("aria-pressed", "true");
                     mostrarVersion(version);
                 });
 
-                versionesDiv.appendChild(versionDiv);
+                versionesDiv.appendChild(boton);
             });
 
-            if (producto.versiones.length > 0) {
-                mostrarVersion(producto.versiones[0]);
+            // Si hay una sola versión, el selector no aporta nada
+            document.querySelector(".versiones").hidden = versiones.length <= 1;
+
+            // Badge "Nuevo ingreso" sobre la foto
+            document.getElementById("badge-nuevo").hidden = !IT.esNovedad(producto);
+
+            if (versiones.length > 0) mostrarVersion(versiones[0]);
+
+            /* ----------- Botones de compra / consulta ----------- */
+            function abrirWhatsApp(tipo) {
+                const nombre = `*${nombreCompleto(versionActual)}*`;
+                const mensaje = tipo === "consulta"
+                    ? `¡Hola! Quería consultar el precio y los colores disponibles de ${nombre}.`
+                    : `¡Hola!\nQuisiera realizar una orden de compra.\n${nombre}.\nPor favor, necesito más detalles.`;
+
+                if (typeof window.gtag === "function") {
+                    window.gtag("event", tipo === "consulta" ? "consulta_producto" : "comprar_producto", {
+                        item_name: nombreCompleto(versionActual),
+                        item_category: producto.categoria
+                    });
+                }
+                window.open(IT.urlWhatsApp(mensaje), "_blank", "noopener");
             }
 
-            /* ----------- Botón de Comprar ----------- */
-            document.getElementById("btn-comprar").addEventListener("click", () => {
-                const versionSeleccionada = document.querySelector(".div-versiones .v-on").textContent;
-                const mensaje =
-                    `¡Hola!\nQuisiera realizar una orden de compra.\n*${producto.nombre} ${versionSeleccionada}*.\nPor favor, necesito más detalles.`;
-                window.open(IT.urlWhatsApp(mensaje), "_blank");
-            });
+            document.getElementById("btn-comprar").addEventListener("click", () => abrirWhatsApp("compra"));
+            document.getElementById("barra-compra-btn").addEventListener("click", () => abrirWhatsApp("compra"));
+            document.getElementById("btn-consultar").addEventListener("click", () => abrirWhatsApp("consulta"));
+
+            iniciarBarraCompra();
 
             /* ----------- Productos relacionados ----------- */
+            // Primero los de la misma categoría, después los de la misma marca
             const relacionados = productos
                 .filter((p) =>
                     (p.marca === producto.marca || p.categoria === producto.categoria) &&
                     p.id !== producto.id &&
                     p.activo === true
                 )
-                .sort(IT.comparadorNovedadFecha)
+                .sort((a, b) =>
+                    (b.categoria === producto.categoria) - (a.categoria === producto.categoria) ||
+                    IT.comparadorNovedadFecha(a, b)
+                )
                 .slice(0, IT.cantidadDestacados());
 
-            const contenedor = document.querySelector(".productos-grid");
+            const contenedor = document.getElementById("contenedor-productos");
             contenedor.innerHTML = "";
-
-            relacionados.forEach((prod) => {
-                contenedor.appendChild(crearCardRelacionada(prod));
-            });
+            relacionados.forEach((prod) => contenedor.appendChild(crearCardRelacionada(prod)));
+            document.querySelector("section.productos").hidden = relacionados.length === 0;
 
         } catch (error) {
             console.error("Error cargando productos:", error);
         }
-
-        // Mostrar el bloque del producto
-        document.getElementById("producto").style.display = "block";
     });
+
+    /* ----------- Barra de compra fija (celular) -----------
+       Aparece cuando el botón "Comprar" principal no está en pantalla. */
+    function iniciarBarraCompra() {
+        const barra = document.getElementById("barra-compra");
+        const comprar = document.querySelector(".comprar");
+        if (!barra || !comprar || !("IntersectionObserver" in window)) return;
+
+        const obs = new IntersectionObserver(([entrada]) => {
+            const visible = !entrada.isIntersecting;
+            barra.classList.toggle("visible", visible);
+            barra.setAttribute("aria-hidden", visible ? "false" : "true");
+            document.getElementById("barra-compra-btn").tabIndex = visible ? 0 : -1;
+            document.body.classList.toggle("con-barra-compra", visible);
+        });
+        obs.observe(comprar);
+    }
+
+    /* ----------- Producto inexistente ----------- */
+    function mostrarNoEncontrado() {
+        document.querySelector(".title-producto").textContent = "Producto no encontrado";
+        document.querySelector(".subtitle-producto").textContent = "Puede que ya no esté disponible";
+        document.querySelector(".breadcrumb-active").textContent = "No encontrado";
+        document.querySelector(".description-producto").textContent =
+            "No encontramos este producto. Podés ver todo el catálogo o escribirnos por WhatsApp y te ayudamos a encontrarlo.";
+        document.querySelector(".versiones").hidden = true;
+        document.getElementById("btn-comprar").hidden = true;
+        document.querySelector(".info-comprar").hidden = true;
+        const consultar = document.getElementById("btn-consultar");
+        consultar.innerHTML = `<i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Escribinos por WhatsApp`;
+        consultar.addEventListener("click", () =>
+            window.open(IT.urlWhatsApp("¡Hola! Estoy buscando un producto y no lo encontré en la web."), "_blank", "noopener")
+        );
+        document.getElementById("miniaturas").hidden = true;
+        document.getElementById("img-main").src = IT.IMG_NO_DISPONIBLE;
+        document.querySelector("section.productos").hidden = true;
+    }
 
     /* ----------- Helpers de tarjetas relacionadas ----------- */
     function crearBadge(clase, texto) {
@@ -344,28 +460,21 @@
     function crearCardRelacionada(prod) {
         const imagenes = prod.versiones[prod.versiones.length - 1].imagenes;
 
-        const card = document.createElement("div");
-        card.classList.add("producto-card");
+        const card = document.createElement("a");
+        card.className = "producto-card";
+        card.href = `./detalles.html?id=${encodeURIComponent(prod.id)}`;
         card.setAttribute("role", "listitem");
         card.innerHTML = `
-            <img class="img-card" src="${IT.primeraImagen(imagenes)}" data-respaldo="${IT.respaldoImagenes(imagenes)}" alt="${prod.nombre}">
+            <img class="img-card" src="${IT.primeraImagen(imagenes)}" data-respaldo="${IT.respaldoImagenes(imagenes)}" alt="${prod.nombre}" loading="lazy">
             <div class="producto-info">
                 <h3 class="title-card">${prod.nombre}</h3>
                 <p class="subtitle-card">${prod.marca} · ${prod.categoria}</p>
-                <button class="btn-card">Ver más</button>
+                <span class="btn-card">Ver más</span>
             </div>
         `;
 
-        if (prod.versiones.length > 1) {
-            card.appendChild(crearBadge("producto-versiones", "Varias versiones"));
-        }
-        if (IT.esNovedad(prod)) {
-            card.appendChild(crearBadge("producto-nuevo", "Nuevo ingreso"));
-        }
-
-        card.addEventListener("click", () => {
-            window.location.href = `./detalles.html?id=${prod.id}`;
-        });
+        if (prod.versiones.length > 1) card.appendChild(crearBadge("producto-versiones", "Varias versiones"));
+        if (IT.esNovedad(prod)) card.appendChild(crearBadge("producto-nuevo", "Nuevo ingreso"));
 
         return card;
     }

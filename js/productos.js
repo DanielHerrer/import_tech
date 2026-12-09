@@ -18,6 +18,7 @@
         productos: [],            // catálogo completo (cargado una sola vez)
         busqueda: "",
         categoria: "",
+        marca: "",                // marca dentro de la categoría (vacío = todas)
         porPagina: POR_PAGINA_DEFAULT,
         paginaActual: 1
     };
@@ -170,9 +171,11 @@
         return total;
     }
 
-    function filtrar({ productos, busqueda, categoria }) {
+    function filtrar({ productos, busqueda, categoria, marca }) {
         const termino = IT.normalizar(busqueda).replace(/\s+/g, " ").trim();
-        const enCategoria = productos.filter((p) => !categoria || p.categoria === categoria);
+        const enCategoria = productos.filter((p) =>
+            (!categoria || p.categoria === categoria) && (!marca || p.marca === marca)
+        );
 
         // Sin búsqueda: orden único del sitio (novedades primero, luego más recientes)
         if (!termino) return enCategoria.sort(IT.comparadorNovedadFecha);
@@ -264,8 +267,11 @@
 
     // Indicador de rango: "1–12 de 216 productos"
     function renderRangoInfo(total, inicio, fin) {
-        dom.rangoInfo.textContent =
-            total === 0 ? "0 productos" : `${inicio}–${fin} de ${total} productos`;
+        // solo números (sin texto del usuario), así que innerHTML es seguro
+        dom.rangoInfo.innerHTML =
+            total === 0
+                ? "<b>0</b> productos"
+                : `${inicio}–${fin} de <b>${total}</b> ${total === 1 ? "producto" : "productos"}`;
     }
 
     function renderPaginacion(totalPaginas) {
@@ -347,6 +353,7 @@
         renderCards(pagina);
         renderRangoInfo(total, desde + 1, Math.min(hasta, total));
         renderPaginacion(totalPaginas);
+        actualizarChipMarca();
         sincronizarURL();
     }
 
@@ -359,6 +366,7 @@
         const params = new URLSearchParams();
         if (estado.busqueda) params.set("busqueda", estado.busqueda);
         if (estado.categoria) params.set("categoria", estado.categoria);
+        if (estado.categoria && estado.marca) params.set("marca", estado.marca);
         if (estado.porPagina !== POR_PAGINA_DEFAULT) params.set("porPagina", estado.porPagina);
         if (estado.paginaActual > 1) params.set("pagina", estado.paginaActual);
 
@@ -367,9 +375,21 @@
     }
 
     function marcarChipActiva() {
-        dom.chips.forEach((chip) =>
-            chip.classList.toggle("activa", chip.value === estado.categoria)
-        );
+        let activa = null;
+        dom.chips.forEach((chip) => {
+            const es = chip.value === estado.categoria;
+            chip.classList.toggle("activa", es);
+            chip.setAttribute("aria-pressed", es ? "true" : "false");
+            if (es) activa = chip;
+        });
+
+        // En celular los chips van en una fila deslizable: centrar la activa
+        // (solo mueve la fila horizontalmente, nunca la página)
+        const pista = activa && activa.parentElement;
+        if (pista && pista.scrollWidth > pista.clientWidth) {
+            const destino = activa.offsetLeft - (pista.clientWidth - activa.offsetWidth) / 2;
+            pista.scrollTo({ left: Math.max(0, destino), behavior: "smooth" });
+        }
     }
 
     function mostrarClearBtn() {
@@ -381,6 +401,7 @@
         const params = new URLSearchParams(location.search);
         estado.busqueda = params.get("busqueda") || "";
         estado.categoria = params.get("categoria") || "";
+        estado.marca = estado.categoria ? params.get("marca") || "" : "";
 
         const pp = parseInt(params.get("porPagina"), 10);
         estado.porPagina = OPCIONES_POR_PAGINA.includes(pp) ? pp : POR_PAGINA_DEFAULT;
@@ -418,7 +439,14 @@
 
         dom.chips.forEach((chip) => {
             chip.addEventListener("click", () => {
+                // Tocar la categoría que ya está elegida abre/cierra la lista de marcas
+                if (chip.value && chip.value === estado.categoria && marcasDe(chip.value).length > 1) {
+                    menuMarcas.alternar(chip);
+                    return;
+                }
+                menuMarcas.cerrar(false);
                 estado.categoria = chip.value;
+                estado.marca = "";
                 estado.paginaActual = 1;
                 marcarChipActiva();
                 aplicarFiltros();
@@ -430,6 +458,311 @@
             estado.paginaActual = 1;
             aplicarFiltros();
         });
+    }
+
+    /* ----------------- Filtro de marca dentro de la categoría -----------------
+       Con una categoría elegida (que tenga 2 marcas o más), su chip muestra una
+       flechita. Tocar el chip de nuevo abre la lista de marcas:
+         PC/tablet: menú flotante debajo del chip.
+         Celular:   panel que sube desde abajo (más cómodo para el dedo).
+       Si se eligió una marca, el chip la muestra: "Tablet · Apple". */
+
+    // Marcas de una categoría (sin importar la búsqueda), la que más tiene primero
+    function marcasDe(categoria) {
+        const cuenta = new Map();
+        for (const p of estado.productos) {
+            if (p.categoria === categoria && p.marca) cuenta.set(p.marca, (cuenta.get(p.marca) || 0) + 1);
+        }
+        return [...cuenta.entries()]
+            .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+            .map(([marca]) => marca);
+    }
+
+    // Cuántos productos hay de cada marca con la búsqueda actual
+    function conteoPorMarca(categoria) {
+        const resultado = filtrar({ productos: estado.productos, busqueda: estado.busqueda, categoria, marca: "" });
+        const cuenta = new Map();
+        for (const p of resultado) cuenta.set(p.marca, (cuenta.get(p.marca) || 0) + 1);
+        return { cuenta, total: resultado.length };
+    }
+
+    function actualizarChipMarca() {
+        dom.chips.forEach((chip) => {
+            chip.querySelectorAll(".chip-extra").forEach((el) => el.remove());
+            chip.removeAttribute("aria-haspopup");
+            chip.removeAttribute("aria-expanded");
+            chip.classList.remove("con-marcas");
+            chip.removeAttribute("aria-label");
+
+            const activa = chip.value && chip.value === estado.categoria;
+            if (!activa || marcasDe(chip.value).length < 2) return;
+
+            chip.classList.add("con-marcas");
+            chip.setAttribute("aria-haspopup", "listbox");
+            chip.setAttribute("aria-expanded", menuMarcas.abiertoPara(chip) ? "true" : "false");
+            chip.setAttribute("aria-label",
+                `${chip.value}${estado.marca ? ` · ${estado.marca}` : ""} (tocá para elegir marca)`);
+
+            if (estado.marca) {
+                const marca = document.createElement("span");
+                marca.className = "chip-extra chip-marca";
+                marca.textContent = estado.marca;
+                chip.appendChild(marca);
+            }
+            const flecha = document.createElement("i");
+            flecha.className = "chip-extra chip-flecha fa-solid fa-chevron-down";
+            flecha.setAttribute("aria-hidden", "true");
+            chip.appendChild(flecha);
+        });
+    }
+
+    const menuMarcas = (() => {
+        let pop = null;
+        let capa = null;
+        let lista = null;
+        let titulo = null;
+        let chipActual = null;
+        const esCelular = () => window.matchMedia("(max-width: 575px)").matches;
+
+        function construir() {
+            capa = document.createElement("div");
+            capa.className = "marcas-capa";
+            capa.hidden = true;
+            capa.addEventListener("click", () => cerrar());
+
+            pop = document.createElement("div");
+            pop.className = "marcas-pop";
+            pop.setAttribute("role", "dialog");
+            pop.setAttribute("aria-label", "Filtrar por marca");
+            pop.hidden = true;
+            pop.innerHTML = `
+                <div class="marcas-cabecera">
+                    <span class="marcas-titulo"></span>
+                    <button type="button" class="marcas-cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                </div>
+                <div class="marcas-lista" role="listbox"></div>`;
+            titulo = pop.querySelector(".marcas-titulo");
+            lista = pop.querySelector(".marcas-lista");
+            pop.querySelector(".marcas-cerrar").addEventListener("click", () => cerrar());
+
+            // Flechas ↑ ↓ entre opciones, Esc cierra
+            pop.addEventListener("keydown", (e) => {
+                const opciones = [...lista.querySelectorAll(".marca-op")];
+                const i = opciones.indexOf(document.activeElement);
+                if (e.key === "ArrowDown") { e.preventDefault(); opciones[Math.min(i + 1, opciones.length - 1)]?.focus(); }
+                if (e.key === "ArrowUp") { e.preventDefault(); opciones[Math.max(i - 1, 0)]?.focus(); }
+                if (e.key === "Escape") { e.preventDefault(); cerrar(); }
+            });
+
+            document.body.append(capa, pop);
+
+            // Clic afuera (sin contar el propio chip, que ya abre/cierra)
+            document.addEventListener("click", (e) => {
+                if (pop.hidden) return;
+                if (pop.contains(e.target) || (chipActual && chipActual.contains(e.target))) return;
+                cerrar(false);
+            });
+            // En PC el menú flota pegado al chip: si la página se mueve, se cierra
+            window.addEventListener("scroll", () => { if (!esCelular()) cerrar(false); }, { passive: true });
+            window.addEventListener("resize", () => cerrar(false));
+        }
+
+        function opcion(valor, texto, cant, elegida) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "marca-op";
+            b.setAttribute("role", "option");
+            b.setAttribute("aria-selected", elegida ? "true" : "false");
+            if (!cant) b.classList.add("vacia");
+            b.innerHTML = `<span class="marca-nombre"></span><span class="marca-cant">${cant}</span><i class="fa-solid fa-check" aria-hidden="true"></i>`;
+            b.querySelector(".marca-nombre").textContent = texto;
+            b.addEventListener("click", () => {
+                estado.marca = valor;
+                estado.paginaActual = 1;
+                cerrar();
+                aplicarFiltros();
+            });
+            return b;
+        }
+
+        function llenar(categoria) {
+            const { cuenta, total } = conteoPorMarca(categoria);
+            titulo.innerHTML = "";
+            titulo.append("Marcas en ");
+            const b = document.createElement("b");
+            b.textContent = categoria;
+            titulo.appendChild(b);
+
+            lista.innerHTML = "";
+            lista.appendChild(opcion("", "Todas las marcas", total, !estado.marca));
+            for (const marca of marcasDe(categoria)) {
+                lista.appendChild(opcion(marca, marca, cuenta.get(marca) || 0, estado.marca === marca));
+            }
+        }
+
+        function posicionar() {
+            if (esCelular()) {
+                pop.style.top = pop.style.left = "";
+                return;
+            }
+            const r = chipActual.getBoundingClientRect();
+            const ancho = pop.offsetWidth;
+            const izq = Math.min(Math.max(8, r.left + r.width / 2 - ancho / 2), window.innerWidth - ancho - 8);
+            pop.style.top = `${Math.round(r.bottom + 8)}px`;
+            pop.style.left = `${Math.round(izq)}px`;
+        }
+
+        function abrir(chip) {
+            if (!pop) construir();
+            chipActual = chip;
+            llenar(chip.value);
+
+            const celu = esCelular();
+            pop.classList.toggle("hoja", celu);
+            capa.hidden = !celu;
+            pop.hidden = false;
+            posicionar();
+            requestAnimationFrame(() => {
+                pop.classList.add("visible");
+                capa.classList.add("visible");
+            });
+            document.body.classList.toggle("marcas-abierto", celu);
+            chip.setAttribute("aria-expanded", "true");
+
+            (lista.querySelector('[aria-selected="true"]') || lista.firstChild).focus({ preventScroll: true });
+        }
+
+        function cerrar(devolverFoco = true) {
+            if (!pop || pop.hidden) return;
+            pop.hidden = true;
+            capa.hidden = true;
+            pop.classList.remove("visible");
+            capa.classList.remove("visible");
+            document.body.classList.remove("marcas-abierto");
+            if (chipActual) {
+                chipActual.setAttribute("aria-expanded", "false");
+                if (devolverFoco) chipActual.focus({ preventScroll: true });
+            }
+            chipActual = null;
+        }
+
+        return {
+            abrir,
+            cerrar,
+            alternar: (chip) => (pop && !pop.hidden ? cerrar() : abrir(chip)),
+            abiertoPara: (chip) => !!pop && !pop.hidden && chipActual === chip
+        };
+    })();
+
+    /* ------------- Selector "Mostrar N" con estilo propio -------------
+       La lista nativa de un <select> casi no se puede estilizar, así que
+       se arma un menú propio. El <select> real queda oculto y sigue siendo
+       la fuente de verdad: al elegir, se le cambia el valor y se dispara
+       "change", así el resto del código no se entera de la diferencia. */
+    function crearSelectorPersonalizado(select) {
+        const caja = document.createElement("div");
+        caja.className = "selector";
+
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.className = "selector-btn";
+        boton.setAttribute("aria-haspopup", "listbox");
+        boton.setAttribute("aria-expanded", "false");
+        boton.setAttribute("aria-label", select.getAttribute("aria-label") || "Elegir opción");
+        boton.innerHTML = `<span class="selector-valor"></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i>`;
+
+        const menu = document.createElement("ul");
+        menu.className = "selector-menu";
+        menu.setAttribute("role", "listbox");
+        menu.tabIndex = -1;
+        menu.hidden = true;
+
+        const opciones = Array.from(select.options).map((op) => {
+            const li = document.createElement("li");
+            li.setAttribute("role", "option");
+            li.dataset.valor = op.value;
+            li.innerHTML = `<span><b>${op.textContent}</b> por página</span><i class="fa-solid fa-check" aria-hidden="true"></i>`;
+            li.addEventListener("click", () => elegir(op.value));
+            li.addEventListener("mousemove", () => marcarFoco(li));
+            menu.appendChild(li);
+            return li;
+        });
+
+        let foco = 0;
+
+        const etiqueta = select.getAttribute("aria-label") || "Elegir opción";
+
+        function sincronizar() {
+            boton.querySelector(".selector-valor").textContent = select.value;
+            boton.setAttribute("aria-label", `${etiqueta}: ${select.value}`);
+            opciones.forEach((li, i) => {
+                const sel = li.dataset.valor === select.value;
+                li.setAttribute("aria-selected", sel ? "true" : "false");
+                if (sel) foco = i;
+            });
+        }
+
+        function marcarFoco(li) {
+            foco = opciones.indexOf(li);
+            opciones.forEach((o) => o.classList.toggle("foco", o === li));
+        }
+
+        function abrir() {
+            sincronizar();
+            menu.hidden = false;
+            caja.classList.add("abierto");
+            boton.setAttribute("aria-expanded", "true");
+            marcarFoco(opciones[foco]);
+            menu.focus({ preventScroll: true });
+        }
+
+        function cerrar(devolverFoco = true) {
+            if (menu.hidden) return;
+            menu.hidden = true;
+            caja.classList.remove("abierto");
+            boton.setAttribute("aria-expanded", "false");
+            if (devolverFoco) boton.focus({ preventScroll: true });
+        }
+
+        function elegir(valor) {
+            if (valor !== select.value) {
+                select.value = valor;
+                select.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+            sincronizar();
+            cerrar();
+        }
+
+        boton.addEventListener("click", () => (menu.hidden ? abrir() : cerrar()));
+        boton.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                e.preventDefault();
+                abrir();
+            }
+        });
+
+        menu.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowDown") { e.preventDefault(); marcarFoco(opciones[Math.min(foco + 1, opciones.length - 1)]); }
+            if (e.key === "ArrowUp") { e.preventDefault(); marcarFoco(opciones[Math.max(foco - 1, 0)]); }
+            if (e.key === "Home") { e.preventDefault(); marcarFoco(opciones[0]); }
+            if (e.key === "End") { e.preventDefault(); marcarFoco(opciones[opciones.length - 1]); }
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); elegir(opciones[foco].dataset.valor); }
+            if (e.key === "Escape") { e.preventDefault(); cerrar(); }
+            if (e.key === "Tab") cerrar(false);
+        });
+
+        // Clic afuera cierra el menú
+        document.addEventListener("click", (e) => {
+            if (!caja.contains(e.target)) cerrar(false);
+        });
+
+        select.addEventListener("change", sincronizar);
+        select.classList.add("selector-nativo");
+        select.tabIndex = -1;
+        select.setAttribute("aria-hidden", "true");
+        select.after(caja);
+        caja.append(boton, menu);
+        sincronizar();
     }
 
     /* ------------------------------- Init ---------------------------- */
@@ -445,6 +778,7 @@
         dom.form = document.querySelector("form.busqueda");
 
         leerEstadoInicial();
+        crearSelectorPersonalizado(dom.porPagina);
         mostrarClearBtn();
         marcarChipActiva();
         conectarEventos();

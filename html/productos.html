@@ -64,9 +64,9 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="../css/global.css?v=11">
-    <link rel="stylesheet" href="../css/productos.css?v=10">
+    <link rel="stylesheet" href="../css/productos.css?v=13">
     <!-- Decoración navideña (quitar después de las fiestas, junto con js/navidad.js) -->
-    <link rel="stylesheet" href="../css/navidad.css?v=9">
+    <link rel="stylesheet" href="../css/navidad.css?v=10">
 
     <!-- Icons / fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -172,43 +172,51 @@
                         </svg>
                     </div>
                 </div>
-                <!-- CATEGORÍAS COMO BOTONES / CHIPS -->
-                <div class="categoria-chips">
-                    <button type="button" name="categoria" value="" class="chip">Todos</button>
-                    <button type="button" name="categoria" value="Accesorio" class="chip">Accesorio</button>
-                    <button type="button" name="categoria" value="Audio" class="chip">Audio</button>
-                    <button type="button" name="categoria" value="Celular" class="chip">Celular</button>
-                    <button type="button" name="categoria" value="Dron" class="chip">Dron</button>
-                    <button type="button" name="categoria" value="Fotografía" class="chip">Fotografía</button>
-                    <button type="button" name="categoria" value="Hogar" class="chip">Hogar</button>
-                    <button type="button" name="categoria" value="Lentes" class="chip">Lentes</button>
-                    <button type="button" name="categoria" value="Ordenador" class="chip">Ordenador</button>
-                    <button type="button" name="categoria" value="Tablet" class="chip">Tablet</button>
-                    <button type="button" name="categoria" value="Videojuegos" class="chip">Videojuegos</button>
+                <!-- CATEGORÍAS COMO BOTONES / CHIPS
+                     PC: centrados en varias líneas · Celular: una sola fila que se desliza -->
+                <div class="categoria-chips" role="group" aria-label="Filtrar por categoría">
+                    <div class="chips-pista">
+                        <button type="button" name="categoria" value="" class="chip"><i class="fa-solid fa-border-all" aria-hidden="true"></i>Todos</button>
+                        <button type="button" name="categoria" value="Accesorio" class="chip"><i class="fa-solid fa-clock" aria-hidden="true"></i>Accesorio</button>
+                        <button type="button" name="categoria" value="Audio" class="chip"><i class="fa-solid fa-headphones" aria-hidden="true"></i>Audio</button>
+                        <button type="button" name="categoria" value="Celular" class="chip"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>Celular</button>
+                        <button type="button" name="categoria" value="Dron" class="chip"><i class="fa-solid fa-helicopter" aria-hidden="true"></i>Dron</button>
+                        <button type="button" name="categoria" value="Fotografía" class="chip"><i class="fa-solid fa-camera" aria-hidden="true"></i>Fotografía</button>
+                        <button type="button" name="categoria" value="Hogar" class="chip"><i class="fa-solid fa-house" aria-hidden="true"></i>Hogar</button>
+                        <button type="button" name="categoria" value="Lentes" class="chip"><i class="fa-solid fa-glasses" aria-hidden="true"></i>Lentes</button>
+                        <button type="button" name="categoria" value="Ordenador" class="chip"><i class="fa-solid fa-laptop" aria-hidden="true"></i>Ordenador</button>
+                        <button type="button" name="categoria" value="Tablet" class="chip"><i class="fa-solid fa-tablet-screen-button" aria-hidden="true"></i>Tablet</button>
+                        <button type="button" name="categoria" value="Videojuegos" class="chip"><i class="fa-solid fa-gamepad" aria-hidden="true"></i>Videojuegos</button>
+                    </div>
                 </div>
-            
-                <div class="productos-head">
-                    <h1 id="productos-heading">Catálogo - Import Tech BA</h1>
 
-                    <!--  Breadcrumb visible para usuarios y buscadores -->
-                    <nav aria-label="Breadcrumb" class="breadcrumb">
-                        <ul class="breadcrumb-ul">
-                            <li class="breadcrumb-li "><a href="../index.html">Inicio</a></li>
-                            <li class="breadcrumb-li breadcrumb-active" aria-current="page">Productos</li>
-                        </ul>
-                    </nav>
-                </div>
-                
+                <!-- BARRA DEL CATÁLOGO: miga de pan + título a la izquierda, contador + selector a la derecha -->
+                <div class="productos-barra">
+                    <div class="productos-head">
+                        <!--  Breadcrumb visible para usuarios y buscadores -->
+                        <nav aria-label="Breadcrumb" class="breadcrumb">
+                            <ul class="breadcrumb-ul">
+                                <li class="breadcrumb-li"><a href="../index.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Inicio</a></li>
+                                <li class="breadcrumb-li breadcrumb-active" aria-current="page">Productos</li>
+                            </ul>
+                        </nav>
 
-                <div class="productos-cant" aria-label="Opciones de listado">
-                    <select name="porPagina" id="porPagina" aria-label="Cantidad de productos por página">
-                        <option value="10">10 por página</option>
-                        <option value="20" selected>20 por página</option>
-                        <option value="30">30 por página</option>
-                        <option value="40">40 por página</option>
-                    </select>
+                        <h1 id="productos-heading">Catálogo<span class="oculto-visual"> - Import Tech BA</span></h1>
+                    </div>
 
-                    <p id="rango-info" aria-live="polite"></p>
+                    <div class="productos-cant" aria-label="Opciones de listado">
+                        <p id="rango-info" aria-live="polite"></p>
+
+                        <div class="por-pagina">
+                            <span>Mostrar</span>
+                            <select name="porPagina" id="porPagina" aria-label="Cantidad de productos por página">
+                                <option value="10">10</option>
+                                <option value="20" selected>20</option>
+                                <option value="30">30</option>
+                                <option value="40">40</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
 
             </form>
@@ -305,7 +313,7 @@
 
         <!-- SCRIPTS -->
         <script src="../js/config.js?v=11" defer></script>
-        <script src="../js/productos.js?v=20" defer></script>
+        <script src="../js/productos.js?v=23" defer></script>
         <script src="../js/global.js?v=12" defer></script>
         <!-- Decoración navideña (quitar después de las fiestas, junto con css/navidad.css) -->
         <script src="../js/navidad.js?v=8" defer></script>

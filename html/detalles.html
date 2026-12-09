@@ -68,7 +68,7 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="../css/global.css?v=11" />
-    <link rel="stylesheet" href="../css/detalles.css?v=9" />
+    <link rel="stylesheet" href="../css/detalles.css?v=10" />
 
     <!-- Icons / fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -159,157 +159,142 @@
             </a>
         </div>
 
-        <!-- Breadcrumb (mejora SEO y experiencia)
-        <nav class="breadcrumb" aria-label="Ruta de navegación">
-            <ol itemscope itemtype="https://schema.org/BreadcrumbList" class="breadcrumb-list">
-                <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" class="breadcrumb-item">
-                    <a itemprop="item" href="https://www.importechba.com.ar/"><span itemprop="name">Inicio</span></a>
-                    <meta itemprop="position" content="1" />
-                </li>
-                <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" class="breadcrumb-item">
-                    <a itemprop="item" href="https://www.importechba.com.ar/html/productos.html"><span itemprop="name">Productos</span></a>
-                    <meta itemprop="position" content="2" />
-                </li>
-                <li aria-current="page" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" class="breadcrumb-item">
-                    <span itemprop="name">Detalle</span>
-                    <meta itemprop="position" content="3" />
-                </li>
-            </ol>
-        </nav> -->
-
         <!-- MAIN: donde va el contenido principal (importante para accesibilidad/SEO) -->
         <main id="main-content" role="main">
+
+            <!--  Breadcrumb visible para usuarios y buscadores -->
+            <nav aria-label="Breadcrumb" class="breadcrumb">
+                <ul class="breadcrumb-ul">
+                    <li class="breadcrumb-li"><a href="../index.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Inicio</a></li>
+                    <li class="breadcrumb-li"><a href="productos.html" id="breadcrumb-categoria">Productos</a></li>
+                    <li class="breadcrumb-li breadcrumb-active" aria-current="page">Cargando...</li>
+                </ul>
+            </nav>
+
             <section class="detalles" aria-labelledby="producto-title">
-                <!-- Artículo producto -->
-                <article id="producto" class="producto" itemscope itemtype="https://schema.org/Product"
-                    aria-labelledby="producto-title">
-                    <meta itemprop="brand" content="Import Tech BA" />
 
-                    <div class="titulo">
-                        <h1 id="producto-title" class="title-producto" itemprop="name">Cargando título...</h1>
-                        <h2 class="subtitle-producto" itemprop="alternateName">Cargando subtítulo...</h2>
-
-                        <div class="detalles-head">
-                            <!--  Breadcrumb visible para usuarios y buscadores -->
-                            <nav aria-label="Breadcrumb" class="breadcrumb">
-                                <ul class="breadcrumb-ul">
-                                    <li class="breadcrumb-li"><a href="../index.html">Inicio</a></li>
-                                    <li class="breadcrumb-li"><a href="productos.html">Productos</a></li>
-                                    <li class="breadcrumb-li breadcrumb-active" aria-current="page">Cargando..</li>
-                                </ul>
-                            </nav>
+                <!-- GALERÍA: miniaturas + imagen principal -->
+                <div class="galeria tarjeta">
+                    <div class="imgs" itemprop="image">
+                        <div class="miniaturas" id="miniaturas" aria-label="Fotos del producto">
+                            <!-- miniaturas inyectadas por JS (.sub-img) -->
                         </div>
-                    </div>
 
-                    <div class="versiones">
-                        <h5 class="title-versiones">Versiones</h5>
-                        <div class="div-versiones" id="versiones-list" role="list" aria-label="Versiones disponibles">
-                            <!-- versiones inyectadas por JS -->
-                        </div>
-                    </div>
-
-                    <div class="imgs" itemprop="image" aria-hidden="false">
                         <div class="img-1">
-                            <div class="lupa" aria-hidden="true">
-                                <i class="fa-solid fa-magnifying-glass"></i>
-                            </div>
+                            <span class="galeria-badge" id="badge-nuevo" hidden>Nuevo ingreso</span>
+                            <button type="button" class="galeria-flecha anterior" aria-label="Foto anterior" hidden>
+                                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                            </button>
                             <img id="img-main" src="" alt="Imagen principal del producto" />
-                        </div>
-                        <div class="img-2 sub-img">
-                            <img id="img-sub" src="" alt="Imagen secundaria del producto" />
-                        </div>
-                    </div>
-
-
-
-                    <div class="colores">
-
-                        <p class="ad-color">*Las imágenes son ilustrativas y pueden variar en color/es.</p>
-
-
-                        <!--<h5 class="title-colores">Colores disponibles:</h5>
-                        <div class="div-colores" id="colores-list">
-                            <div class="color c-1" title="" role="listitem" aria-label="Color disponible"></div>
-                        </div>-->
-                    </div>
-
-
-                    <div class="descripcion">
-                        <p class="description-producto" itemprop="description">Cargando descripción...</p>
-                        <button class="toggle-descripcion" aria-expanded="false">Ver descripción completa</button>
-                    </div>
-                </article>
-
-                <!-- Aside / compra (ofertas) - semántica con aside -->
-                <aside class="pagos" role="complementary" aria-labelledby="metodos-pago-title">
-                    <div class="tags" id="tags-area" aria-hidden="true"></div>
-
-                    <h3 id="metodos-pago-title" class="title-pagos">Métodos de pago</h3>
-                    <div class="pagos-1">
-                        <!-- lista de metodos de pago -->
-                        <div class="pagos-item" role="listitem">
-                            <div class="item-icon"><i class="fa-solid fa-building-columns"></i></div>
-                            <p class="item-text"><b>Transferencia Bancaria</b></p>
-                        </div>
-
-                        <div class="pagos-item" role="listitem">
-                            <div class="item-icon"><i class="fa-brands fa-bitcoin"></i></div>
-                            <p class="item-text"><b>Cryptocurrency (USDT)</b></p>
-                        </div>
-
-                        <div class="pagos-item" role="listitem">
-                            <div class="item-icon"><i class="fa-solid fa-money-bills"></i></div>
-                            <p class="item-text"><b>Efectivo Pesos / Dólares</b></p>
+                            <button type="button" class="galeria-flecha siguiente" aria-label="Foto siguiente" hidden>
+                                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                            </button>
+                            <span class="galeria-contador" id="galeria-contador" aria-live="polite"></span>
+                            <div class="lupa" aria-hidden="true">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            </div>
                         </div>
                     </div>
+                    <p class="ad-color">*Las imágenes son ilustrativas y pueden variar en color.</p>
+                </div>
 
-                    <div class="pagos-2" aria-hidden="false">
-                        <div class="pagos-item"><img class="item-img" src="../img/logos/payoneer_logo.png"
-                                alt="Logo Payoneer"></div>
-                        <div class="pagos-item"><img class="item-img" src="../img/logos/PayPal_logo.png"
-                                alt="Logo PayPal"></div>
-                        <div class="pagos-item"><img class="item-img" src="../img/logos/skrill_logo.png"
-                                alt="Logo Skrill"></div>
-                        <div class="pagos-item"><img class="item-img" src="../img/logos/zelle_logo.png"
-                                alt="Logo Zelle"></div>
-                        <div class="pagos-item"><img class="item-img" src="../img/logos/wise_logo.png" alt="Logo Wise">
-                        </div>
-                    </div>
+                <!-- PANEL DE COMPRA -->
+                <aside class="compra tarjeta" aria-labelledby="producto-title">
+                    <article id="producto" class="producto" itemscope itemtype="https://schema.org/Product"
+                        aria-labelledby="producto-title">
+                        <meta itemprop="brand" content="Import Tech BA" />
 
-                    <h3 class="title-entrega">Entrega del producto</h3>
-                    <div class="pagos-1">
-                        <div class="pagos-item">
-                            <div class="item-icon"><i class="card-icon fa-solid fa-truck-fast"></i></div>
-                            <p class="item-text"><b>Envíos a todo el país</b>: Correo Argentino / Andreani.</p>
+                        <p class="subtitle-producto" itemprop="alternateName">Cargando...</p>
+                        <h1 id="producto-title" class="title-producto" itemprop="name">Cargando producto...</h1>
+
+                        <div class="tags" id="tags-area"></div>
+
+                        <div class="versiones">
+                            <h2 class="title-versiones">Elegí la versión</h2>
+                            <div class="div-versiones" id="versiones-list" role="list" aria-label="Versiones disponibles">
+                                <!-- versiones inyectadas por JS -->
+                            </div>
                         </div>
-                        <div class="pagos-item">
-                            <div class="item-icon"><i class="card-icon fa-solid fa-motorcycle"></i></div>
-                            <p class="item-text"><b>Delivery privado</b> en área local: CABA / GBA.</p>
-                        </div>
-                        <div class="pagos-item">
-                            <div class="item-icon"><i class="card-icon fa-solid fa-shop"></i></div>
-                            <p class="item-text"><b>Oficinas ubicadas</b> en CABA para retiros.</p>
-                        </div>
-                    </div>
+                    </article>
 
                     <div class="comprar">
-                        <button id="btn-comprar" aria-label="Comprar por WhatsApp">
-                            <i class="fa-brands fa-whatsapp"></i> Comprar
+                        <button id="btn-comprar" type="button" aria-label="Comprar por WhatsApp">
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                            <span>Comprar por WhatsApp</span>
                         </button>
-                        <p class="info-comprar">*Todas las compras realizadas en la web, redirigen a una orden del
-                            pedido.</p>
+                        <button id="btn-consultar" type="button">
+                            <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
+                            Consultar precio y colores
+                        </button>
+                        <p class="info-comprar">Te llevamos a WhatsApp con el pedido ya armado para coordinar precio, pago y entrega.</p>
                     </div>
+
+                    <ul class="confianza">
+                        <li><i class="fa-solid fa-certificate" aria-hidden="true"></i><span><b>Productos</b> originales</span></li>
+                        <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span><b>Garantía</b> oficial</span></li>
+                        <li><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><span><b>Envíos</b> a todo el país</span></li>
+                    </ul>
+
+                    <!-- Métodos de pago y entrega (plegables) -->
+                    <details class="plegable" open>
+                        <summary><i class="fa-regular fa-credit-card" aria-hidden="true"></i>Métodos de pago</summary>
+                        <div class="plegable-cuerpo">
+                            <ul class="lista-info">
+                                <li><i class="fa-solid fa-building-columns" aria-hidden="true"></i>Transferencia bancaria</li>
+                                <li><i class="fa-brands fa-bitcoin" aria-hidden="true"></i>Criptomonedas (USDT)</li>
+                                <li><i class="fa-solid fa-money-bills" aria-hidden="true"></i>Efectivo en pesos o dólares</li>
+                            </ul>
+                            <div class="pagos-logos">
+                                <img src="../img/logos/payoneer_logo.png" alt="Payoneer" loading="lazy">
+                                <img src="../img/logos/PayPal_logo.png" alt="PayPal" loading="lazy">
+                                <img src="../img/logos/skrill_logo.png" alt="Skrill" loading="lazy">
+                                <img src="../img/logos/zelle_logo.png" alt="Zelle" loading="lazy">
+                                <img src="../img/logos/wise_logo.png" alt="Wise" loading="lazy">
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="plegable">
+                        <summary><i class="fa-solid fa-box" aria-hidden="true"></i>Envío y retiro</summary>
+                        <div class="plegable-cuerpo">
+                            <ul class="lista-info">
+                                <li><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><span><b>Envíos a todo el país</b> por Correo Argentino o Andreani.</span></li>
+                                <li><i class="fa-solid fa-motorcycle" aria-hidden="true"></i><span><b>Delivery privado</b> en CABA y GBA.</span></li>
+                                <li><i class="fa-solid fa-shop" aria-hidden="true"></i><span><b>Retiro</b> en nuestras oficinas de CABA.</span></li>
+                            </ul>
+                        </div>
+                    </details>
                 </aside>
+
+                <!-- DESCRIPCIÓN -->
+                <div class="descripcion-tarjeta tarjeta">
+                    <h2 class="title-descripcion">Descripción</h2>
+                    <div class="descripcion">
+                        <p class="description-producto" itemprop="description">Cargando descripción...</p>
+                    </div>
+                    <button type="button" class="toggle-descripcion" aria-expanded="false" hidden>Ver descripción completa</button>
+                </div>
             </section>
 
             <section class="productos" aria-labelledby="relacionados-title">
-                <h2 id="relacionados-title">Productos Relacionados</h2>
+                <h2 id="relacionados-title">También te puede interesar</h2>
                 <div class="productos-grid" id="contenedor-productos" role="list" aria-live="polite"
                     aria-label="Productos relacionados">
                     <!-- LISTA DE PRODUCTOS RELACIONADOS -->
                 </div>
             </section>
         </main>
+
+        <!-- BARRA DE COMPRA FIJA (celular): aparece cuando el botón principal sale de pantalla -->
+        <div class="barra-compra" id="barra-compra" aria-hidden="true">
+            <div class="barra-compra-info">
+                <span class="barra-compra-nombre" id="barra-compra-nombre"></span>
+                <span class="barra-compra-stock" id="barra-compra-stock"></span>
+            </div>
+            <button type="button" class="barra-compra-btn" id="barra-compra-btn" tabindex="-1">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Comprar
+            </button>
+        </div>
 
         <footer class="footer" role="contentinfo">
             <div class="footer-row row-1">
@@ -392,7 +377,7 @@
     </noscript>
 
     <script src="../js/config.js?v=11"></script>
-    <script src="../js/detalles.js?v=13"></script>
+    <script src="../js/detalles.js?v=14"></script>
     <script src="../js/global.js?v=12"></script>
 </body>
 

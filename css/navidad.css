@@ -73,14 +73,8 @@
     }
 }
 
-/* productos.html: el título, la miga de pan, el selector y el contador no quedan debajo de la guirnalda */
-.productos-head {
-    padding-inline: var(--navidad-ancho);
-}
-
-.productos-cant {
-    padding-inline: calc(var(--navidad-ancho) + 1em);
-}
+/* productos.html: los chips y la barra del catálogo ya usan --navidad-ancho
+   (en productos.css) para no quedar debajo de la guirnalda */
 
 /* productos.html: gorrito navideño puesto en la esquina derecha del buscador */
 .busqueda-gorro {
