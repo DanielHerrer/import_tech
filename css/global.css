@@ -308,77 +308,280 @@ body {
   border-radius: 7px;
 }
 
-/* FOOTER __________________________________________________________________________ */
+/* FOOTER __________________________________________________________________________
+   Fondo #222 (el mismo del logo, así no se nota el recuadro de la imagen).
+   Arriba: marca + navegación + medios de pago + medios de envío.
+   Abajo (.footer-base): copyright, legales y créditos. */
 
 .footer {
+  position: relative;
+  color: #d4d4d8;
   background-color: #222;
-  color: white;
-  padding: 40px 40px;
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-}
-
-.footer-row {
-  display: flex;
-  justify-content: space-around;
-}
-
-.footer-col h3 {
-  font-size: 1em;
-  margin-bottom: 10px;
-}
-
-.footer-col p {
   font-size: 14px;
-  margin-bottom: 5px;
 }
 
-/* REDES */
-.footer-redes {
-  display: flex;
-  gap: 20px;
-  margin: 10px 0;
+/* línea de colores arriba, como la del header */
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #7B2EE7, #d445ff, #7B2EE7);
 }
 
-.footer-redes i {
+.footer-contenido {
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr 1.3fr 1fr;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px calc(40px + var(--navidad-ancho, 0px)) 40px;
+}
+
+.footer h3 {
+  margin-bottom: 16px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: #fff;
 }
 
-/* ITEMS (medios de pago y de envio) */
-.footer-items {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  /* 3 columnas */
-  gap: 3px;
+/* Marca */
+.footer-logo {
+  display: inline-block;
+  margin: -6px 0 10px -8px;
+  border-radius: 8px;
 }
 
-.footer-items .item {
-  width: 100%;
-  /* gap: 1em; */
+.footer-logo img {
+  display: block;
+  width: 110px;
+  height: auto;
 }
 
-.footer-items .item .item-img {
-  /* width: 100%; */
-  background-color: #fff;
-  height: 1.5em;
-  border: 1px solid #bbbbbb;
-  border-radius: 3px;
-  padding: 1px 3px;
+.footer-lema {
+  max-width: 300px;
+  margin-bottom: 18px;
+  line-height: 1.55;
+  color: #a1a1aa;
 }
 
-.footer .info {
-  text-align: center;
-}
-
-.footer .link-atencion {
-  color: #cd7fec;
+.footer-wpp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  font-weight: 600;
+  color: #fff;
   text-decoration: none;
+  background: rgba(37, 211, 102, 0.12);
+  border: 1px solid rgba(37, 211, 102, 0.45);
+  border-radius: 999px;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.footer-wpp i {
+  font-size: 1.1rem;
+  color: #25d366;
+}
+
+.footer-wpp:hover,
+.footer-wpp:focus-visible {
+  background: rgba(37, 211, 102, 0.22);
+  border-color: #25d366;
+}
+
+.footer-redes {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.footer-redes:empty {
+  display: none;
+}
+
+.footer-redes a {
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+/* Navegación */
+.footer-nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+}
+
+.footer-nav a {
+  color: #a1a1aa;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.footer-nav a:hover,
+.footer-nav a:focus-visible,
+.footer-nav a[aria-current="page"] {
+  color: #fff;
+}
+
+.footer-nav a[aria-current="page"] {
+  font-weight: 600;
+}
+
+/* Logos de pago y envío: "fichas" blancas parejas */
+.footer-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.footer-items .item-img {
+  display: block;
+  height: 30px;
+  width: auto;
+  padding: 4px 7px;
+  background-color: #fff;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s;
+}
+
+.footer-items li:hover .item-img {
+  transform: translateY(-2px);
+}
+
+/* Franja inferior */
+.footer-base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px calc(40px + var(--navidad-ancho, 0px)) 22px;
+  font-size: 12.5px;
+  color: #8a8a94;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer .legales {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.footer .link-legal {
+  padding: 0;
+  font: inherit;
+  color: #c9a2f5;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.footer .link-legal:hover,
+.footer .link-legal:focus-visible {
+  color: #e2c8ff;
+  text-decoration: underline;
 }
 
 .footer .link-creador {
+  color: #d4d4d8;
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.4);
+}
+
+.footer .link-creador:hover,
+.footer .link-creador:focus-visible {
   color: #fff;
-  /* text-decoration: none; */
+  border-bottom-style: solid;
+}
+
+.footer a:focus-visible,
+.footer button:focus-visible {
+  outline: 2px solid #d445ff;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Tablet: marca a lo ancho, debajo 3 columnas */
+@media (max-width: 991px) {
+  .footer-contenido {
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: 36px 32px;
+    padding: 48px calc(24px + var(--navidad-ancho, 0px)) 32px;
+  }
+
+  .footer-marca {
+    grid-column: 1 / -1;
+  }
+
+  .footer-lema {
+    max-width: 460px;
+  }
+
+  .footer-base {
+    padding-left: calc(24px + var(--navidad-ancho, 0px));
+    padding-right: calc(24px + var(--navidad-ancho, 0px));
+  }
+}
+
+/* Celular: todo en una columna, centrado */
+@media (max-width: 575px) {
+  .footer-contenido {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 44px calc(20px + var(--navidad-ancho, 0px)) 28px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    margin: 0 0 8px;
+  }
+
+  .footer-lema {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .footer-redes,
+  .footer-items {
+    justify-content: center;
+  }
+
+  .footer-nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 20px;
+  }
+
+  .footer-base {
+    flex-direction: column;
+    text-align: center;
+    padding: 18px calc(20px + var(--navidad-ancho, 0px)) 24px;
+  }
+
+  .footer .legales {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-items .item-img,
+  .footer-wpp {
+    transition: none;
+  }
 }
 
 /* AVISO DE COOKIES ______________________________________________________________
@@ -481,26 +684,6 @@ body {
 .cookies-aceptar:focus-visible {
   background: linear-gradient(90deg, #7B2EE7, #d445ff);
   filter: brightness(1.15);
-}
-
-/* Links legales del footer */
-.footer .legales {
-  margin-bottom: 4px;
-}
-
-.footer .link-legal {
-  padding: 0;
-  border: none;
-  background: none;
-  color: #cd7fec;
-  font: inherit;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.footer .link-legal:hover,
-.footer .link-legal:focus-visible {
-  text-decoration: underline;
 }
 
 @media (max-width: 575px) {
@@ -767,63 +950,6 @@ body {
     border-radius: 3px;
   }
 
-  /* FOOTER ____________________________________________________ */
-  .footer {
-    padding: 40px 40px;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5em;
-  }
-
-  .footer-row {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 1em;
-  }
-
-  .footer .row-2 .info {
-    text-align: start;
-  }
-
-  .footer-col h3 {
-    font-size: 1em;
-    margin-bottom: 10px;
-  }
-
-  .footer-col p {
-    font-size: 14px;
-    margin-bottom: 5px;
-  }
-
-  /* REDES */
-  .footer-redes {
-    display: flex;
-    gap: 20px;
-    margin: 10px 0;
-  }
-
-  /* ITEMS (medios de pago y de envio) */
-  .footer-items {
-    display: flex;
-    flex-wrap: wrap;
-
-    /* grid-template-columns: repeat(3, 1fr); */
-    /* 3 columnas */
-
-    gap: 3px;
-  }
-
-  .footer-items .item {
-    /* width: 100%; */
-    width: auto;
-  }
-
-  .footer-items .item .item-img {
-    height: 1.5em;
-    padding: 1px 3px;
-  }
-
 }
 
 /*-------------------------------------------------------------------------------------------------------------------- */
@@ -842,63 +968,6 @@ body {
     font-size: 0.75rem;
   }
 
-  /* FOOTER ________________________________________________ */
-  .footer {
-    padding: 40px 40px;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .footer-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: start;
-    gap: 1.25em 5em;
-  }
-
-  .footer .row-1 .col-1 {
-    width: 100%;
-  }
-
-  .footer .row-2 .info {
-    width: 100%;
-  }
-
-  .footer-col h3 {
-    font-size: 1em;
-    margin-bottom: 10px;
-  }
-
-  .footer-col p {
-    font-size: 14px;
-    margin-bottom: 5px;
-  }
-
-  /* REDES */
-  .footer-redes {
-    display: flex;
-    gap: 20px;
-    margin: 10px 0;
-  }
-
-  /* ITEMS (medios de pago y de envio) */
-  .footer-items {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    /* 3 columnas */
-    gap: 3px;
-  }
-
-  .footer-items .item {
-    width: 100%;
-    /* gap: 1em; */
-  }
-
-  .footer-items .item .item-img {
-    height: 1.5em;
-    padding: 1px 3px;
-  }
-
 }
 
 /*-------------------------------------------------------------------------------------------------------------------- */
@@ -915,63 +984,6 @@ body {
 
   .title-modal {
     font-size: 0.85rem;
-  }
-
-  /* FOOTER ________________________________________________ */
-  .footer {
-    padding: 40px 40px;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .footer-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: start;
-    gap: 1.25em 5em;
-  }
-
-  .footer .row-1 .col-1 {
-    width: 100%;
-  }
-
-  .footer .row-2 .info {
-    width: 100%;
-  }
-
-  .footer-col h3 {
-    font-size: 1em;
-    margin-bottom: 10px;
-  }
-
-  .footer-col p {
-    font-size: 14px;
-    margin-bottom: 5px;
-  }
-
-  /* REDES */
-  .footer-redes {
-    display: flex;
-    gap: 20px;
-    margin: 10px 0;
-  }
-
-  /* ITEMS (medios de pago y de envio) */
-  .footer-items {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    /* 3 columnas */
-    gap: 3px;
-  }
-
-  .footer-items .item {
-    width: 100%;
-    /* gap: 1em; */
-  }
-
-  .footer-items .item .item-img {
-    height: 1.5em;
-    padding: 1px 3px;
   }
 
 }

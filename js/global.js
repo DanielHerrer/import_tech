@@ -298,10 +298,8 @@
             wppLink.href = IT.urlWhatsApp("Hola, quiero hacer un reclamo sobre mi compra.");
         }
 
-        const yearElement = document.querySelector(".copyright");
-        if (yearElement) {
-            yearElement.innerHTML = `Copyright Import Tech BA · ${new Date().getFullYear()}. Todos los derechos reservados.`;
-        }
+        const anio = document.querySelector(".footer-anio");
+        if (anio) anio.textContent = new Date().getFullYear();
     });
 
     /* ===================================================================

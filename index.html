@@ -65,7 +65,7 @@
     <meta name="google-site-verification" content="9tONQyHOdNFWzKTlXMvuUal6cx7jnMgmGxlv-NAbVuA" />
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/css/global.css?v=11">
+    <link rel="stylesheet" href="/css/global.css?v=12">
     <link rel="stylesheet" href="/css/index.css?v=15">
     <!-- Decoración navideña (quitar después de las fiestas, junto con js/navidad.js) -->
     <link rel="stylesheet" href="/css/navidad.css?v=9">
@@ -393,88 +393,68 @@
     </main>
 
     <footer class="footer" role="contentinfo">
-        <div class="footer-row row-1">
-            <div class="footer-col col-1">
+        <div class="footer-contenido">
+            <div class="footer-col footer-marca">
+                <a href="index.html" class="footer-logo" aria-label="Ir al inicio - Import Tech BA">
+                    <img src="./img/it_logo.png" alt="" width="96" height="70" loading="lazy">
+                </a>
+                <p class="footer-lema">Tu tienda de confianza en tecnología. Productos originales, con garantía oficial y envíos a todo el país.</p>
+                <a href="https://wa.me/5491162817467" class="footer-wpp" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Escribinos por WhatsApp
+                </a>
                 <div class="footer-redes">
                     <!-- INSTAGRAM OCULTO (cuenta cerrada). Para volver a mostrarlo, borrar este comentario:
                     <a href="https://www.instagram.com/importech.ba" target="_blank" rel="noopener noreferrer"
-                        aria-label="Instagram">
-                        <i class="fa-brands fa-instagram"></i>
+                        aria-label="Import Tech BA en Instagram">
+                        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
                     </a>
                     -->
                 </div>
-                <h3>Import Tech · BA</h3>
-                <p>Tu tienda de confianza en tecnología.</p>
             </div>
-            <div class="footer-col col-2">
+
+            <nav class="footer-col footer-nav" aria-label="Enlaces del pie de página">
+                <h3>Navegación</h3>
+                <ul>
+                    <li><a href="index.html" aria-current="page">Inicio</a></li>
+                    <li><a href="html/productos.html">Productos</a></li>
+                    <li><a href="html/contacto.html">Contacto</a></li>
+                    <li><a href="html/privacidad.html">Política de privacidad</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer-col footer-pagos">
                 <h3>Medios de pago</h3>
-                <div class="footer-items">
-                    <div class="item">
-                        <img class="item-img" src="./img/logos/payoneer_logo.png" alt="Logo Payoneer">
-                    </div>
-
-                    <div class="item">
-                        <img class="item-img" src="./img/logos/PayPal_logo.png" alt="Logo PayPal">
-                    </div>
-
-                    <div class="item">
-                        <img class="item-img" src="./img/logos/skrill_logo.png" alt="Logo Skrill">
-                    </div>
-
-                    <div class="item">
-                        <img class="item-img" src="./img/logos/zelle_logo.png" alt="Logo Zelle">
-                    </div>
-
-                    <div class="item">
-                        <img class="item-img" src="./img/logos/wise_logo.png" alt="Logo Wise">
-                    </div>
-
-                    <div class="item">
-                        <img class="item-img" src="./img/logos/transfBancaria_logo.png"
-                            alt="Logo Transferencia Bancaria">
-                    </div>
-
-                    <div class="item">
-                        <img class="item-img" src="./img/logos/usdt_logo.png" alt="Logo USDT">
-                    </div>
-
-                    <div class="item">
-                        <img class="item-img" src="./img/logos/usd_logo.png" alt="Logo USD">
-                    </div>
-
-                    <div class="item">
-                        <img class="item-img" src="./img/logos/ars_logo.png" alt="Logo ARS">
-                    </div>
-
-                </div>
+                <ul class="footer-items">
+                    <li><img class="item-img" src="./img/logos/payoneer_logo.png" alt="Payoneer" title="Payoneer" loading="lazy"></li>
+                    <li><img class="item-img" src="./img/logos/PayPal_logo.png" alt="PayPal" title="PayPal" loading="lazy"></li>
+                    <li><img class="item-img" src="./img/logos/skrill_logo.png" alt="Skrill" title="Skrill" loading="lazy"></li>
+                    <li><img class="item-img" src="./img/logos/zelle_logo.png" alt="Zelle" title="Zelle" loading="lazy"></li>
+                    <li><img class="item-img" src="./img/logos/wise_logo.png" alt="Wise" title="Wise" loading="lazy"></li>
+                    <li><img class="item-img" src="./img/logos/transfBancaria_logo.png" alt="Transferencia bancaria" title="Transferencia bancaria" loading="lazy"></li>
+                    <li><img class="item-img" src="./img/logos/usdt_logo.png" alt="Criptomoneda USDT" title="Criptomoneda USDT" loading="lazy"></li>
+                    <li><img class="item-img" src="./img/logos/usd_logo.png" alt="Dólares (USD)" title="Dólares (USD)" loading="lazy"></li>
+                    <li><img class="item-img" src="./img/logos/ars_logo.png" alt="Pesos argentinos (ARS)" title="Pesos argentinos (ARS)" loading="lazy"></li>
+                </ul>
             </div>
-            <div class="footer-col col-3">
+
+            <div class="footer-col footer-envios">
                 <h3>Medios de envío</h3>
-                <div class="footer-items">
-                    <div class="item">
-                        <img class="item-img" src="./img/logos/correoArgentino_logo.png" alt="Logo Correo Argentino">
-                    </div>
-
-                    <div class="item">
-                        <img class="item-img" src="./img/logos/andreani_logo.png" alt="Logo Andreani">
-                    </div>
-
-                    <div class="item">
-                        <img class="item-img" src="./img/logos/delivery_logo.png" alt="Logo Delivery">
-                    </div>
-                </div>
+                <ul class="footer-items">
+                    <li><img class="item-img" src="./img/logos/correoArgentino_logo.png" alt="Correo Argentino" title="Correo Argentino" loading="lazy"></li>
+                    <li><img class="item-img" src="./img/logos/andreani_logo.png" alt="Andreani" title="Andreani" loading="lazy"></li>
+                    <li><img class="item-img" src="./img/logos/delivery_logo.png" alt="Delivery en CABA y GBA" title="Delivery en CABA y GBA" loading="lazy"></li>
+                </ul>
             </div>
         </div>
-        <div class="footer-row row-2">
-            <div class="footer-col info">
-                <p class="atencion">Defensa de las y los consumidores. Para reclamos <a href="" class="link-atencion"
-                        target="_blank" rel="noopener noreferrer">ingresá acá</a>.</p>
-                <p class="legales"><a href="html/privacidad.html" class="link-legal">Política de privacidad</a> ·
-                    <button type="button" class="link-legal" data-abrir-cookies>Configurar cookies</button></p>
-                <p class="copyright">Copyright Import Tech · 2025. Todos los derechos reservados.</p>
-                <p>Sitio web desarrollado por <a href="https://danielherrer.github.io/me" class="link-creador"
-                        target="_blank" rel="noopener noreferrer">Daniel Herrera</a>.</p>
-            </div>
+
+        <div class="footer-base">
+            <p class="copyright">© <span class="footer-anio">2026</span> Import Tech BA. Todos los derechos reservados.</p>
+            <p class="legales">
+                <a href="" class="link-legal link-atencion" target="_blank" rel="noopener noreferrer">Defensa de las y los consumidores. Para reclamos ingresá acá</a>
+                <span aria-hidden="true">·</span>
+                <button type="button" class="link-legal" data-abrir-cookies>Configurar cookies</button>
+            </p>
+            <p class="footer-creditos">Desarrollado por <a href="https://danielherrer.github.io/me" class="link-creador" target="_blank" rel="noopener noreferrer">Daniel Herrera</a></p>
         </div>
     </footer>
     <!-- </div> -->
@@ -486,7 +466,7 @@
     </noscript>
 
     <script src="./js/config.js?v=11"></script>
-    <script src="./js/global.js?v=12"></script>
+    <script src="./js/global.js?v=13"></script>
     <script src="./js/index.js?v=12"></script>
     <!-- Decoración navideña (quitar después de las fiestas, junto con css/navidad.css) -->
     <script src="./js/navidad.js?v=8"></script>
