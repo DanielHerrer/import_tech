@@ -43,6 +43,15 @@
         return card;
     }
 
+    // Analytics: clic en "Ver todos los productos" (debajo de los destacados).
+    // gtag manda el evento con sendBeacon, así no se pierde al cambiar de página.
+    document.addEventListener("click", (e) => {
+        if (!e.target.closest(".productos-ver .btn-productos")) return;
+        if (typeof window.gtag === "function") {
+            window.gtag("event", "ver_todos_productos", { ubicacion: "inicio_destacados" });
+        }
+    });
+
     document.addEventListener("DOMContentLoaded", async () => {
         const contenedor = document.querySelector(".productos-grid");
         if (!contenedor) return;

@@ -26,6 +26,15 @@
         if (email) texto += `\n📧 Email: ${email}`;
         if (telefono) texto += `\n📱 Teléfono: ${telefono}`;
 
+        // Analytics: solo se registra que se envió (nunca los datos que escribió).
+        // gtag existe únicamente si el visitante aceptó las cookies.
+        if (typeof window.gtag === "function") {
+            window.gtag("event", "enviar_formulario_contacto", {
+                con_email: Boolean(email),
+                con_telefono: Boolean(telefono)
+            });
+        }
+
         window.open(IT.urlWhatsApp(texto), "_blank");
     }
 
