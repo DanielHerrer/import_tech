@@ -163,18 +163,6 @@ body {
     transition: 0.3s all;
 }
 
-/* Gorrito navideño apoyado en la esquina de arriba a la derecha */
-.sub-gorro {
-    position: absolute;
-    top: -19px;
-    right: -14px;
-    width: 38px;
-    height: auto;
-    transform: rotate(28deg); /* inclinado sobre la esquina, como puesto */
-    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.4));
-    pointer-events: none;
-}
-
 .sub-a:hover .sub-text {
     background: rgba(25, 10, 45, 0.62);
     border-color: rgba(255, 210, 122, 0.6);
@@ -201,6 +189,15 @@ body {
   background-color: rgba(255, 255, 255, 0.35);
   padding: 0.5em;
   margin-bottom: 4em;
+}
+
+/* Monitores grandes: ancho limitado y más alto, para que las fotos no queden estiradas */
+@media (min-width: 1200px) {
+  .galeria-grid {
+    max-width: 1200px;
+    margin-inline: auto;
+    aspect-ratio: 2 / 1;
+  }
 }
 
 .galeria-div {
@@ -275,7 +272,7 @@ body {
   grid-column: span 3 / span 3;
   grid-row: span 5 / span 5;
   grid-column-start: 3;
-  background-image: url(../img/img_app_navidad.jpg);
+  background-image: url(../img/img_app_year.jpeg);
 }
 
 .galeria-grid .div3 {
@@ -538,12 +535,6 @@ body {
     gap: 3px;
     padding: 8px 16px;
     border-radius: 12px;
-}
-
-.sub-gorro {
-    top: -19px;
-    right: -13px;
-    width: 30px;
 }
 
 .sub-titulo {

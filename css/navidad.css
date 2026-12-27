@@ -113,27 +113,6 @@
 /* productos.html: los chips y la barra del catálogo ya usan --navidad-ancho
    (en productos.css) para no quedar debajo de la guirnalda */
 
-/* productos.html: gorrito navideño puesto en la esquina derecha del buscador */
-.busqueda-gorro {
-    position: absolute;
-    top: -17px;
-    right: -16px;
-    width: 38px;
-    height: auto;
-    transform: rotate(36deg);
-    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.4));
-    pointer-events: none;
-}
-
-/* Celular: más chico y más abajo, para no tocar el header ni la guirnalda */
-@media (max-width: 575px) {
-    .busqueda-gorro {
-        top: -14px;
-        right: -1px;
-        width: 30px;
-    }
-}
-
 /* contacto.html: el texto, los botones y el formulario no quedan debajo de la guirnalda
    (en celular ya tienen margen suficiente) */
 @media (min-width: 576px) {

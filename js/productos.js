@@ -10,8 +10,8 @@
 
     /* ------------------------- Configuración ------------------------- */
     const DEBOUNCE_MS = 180;
-    const OPCIONES_POR_PAGINA = [10, 20, 30, 40];
-    const POR_PAGINA_DEFAULT = 20;
+    const OPCIONES_POR_PAGINA = [30, 60, 90];
+    const POR_PAGINA_DEFAULT = 30; // 30 completa las filas de 6, 5, 3 y 2 columnas
 
     /* ----------------------------- Estado ---------------------------- */
     const estado = {
