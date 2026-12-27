@@ -1416,3 +1416,117 @@ body {
     transition: none;
   }
 }
+
+/* Pantallas anchas: botones de categorías un poco más altos */
+@media (min-width: 1440px) {
+  .categorias .categoria-card {
+    padding-block: 42px;
+  }
+}
+
+/* PRODUCTOS DESTACADOS: grilla y tarjetas ________________________________________
+   Ancho máximo de 1400px para que no se estire en monitores grandes. */
+
+@media (min-width: 992px) {
+  .productos {
+    padding-inline: max(3em, calc((100% - 1400px) / 2));
+  }
+}
+
+.productos .productos-grid {
+  padding: 0;
+  gap: 1.5em;
+}
+
+.productos .producto-card {
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.productos .producto-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+
+.productos .title-card {
+  margin: 0.5em 0 0.25em 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #1c1427;
+}
+
+.productos .subtitle-card {
+  margin: 0 0 1em 0;
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: #6b6475;
+}
+
+@media (max-width: 991px) {
+  .productos .productos-grid {
+    gap: 1.15em;
+  }
+
+  .productos .producto-card {
+    padding: 15px;
+  }
+
+  .productos .title-card {
+    font-size: 0.88rem;
+  }
+
+  .productos .subtitle-card {
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 575px) {
+  .productos .productos-grid {
+    gap: 0.8em;
+  }
+
+  .productos .producto-card {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .productos .title-card {
+    font-size: 0.8rem;
+  }
+
+  .productos .subtitle-card {
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .productos .producto-card {
+    transition: none;
+  }
+}
+
+/* Celular: etiquetas más chicas, para que no tapen la foto */
+@media (max-width: 575px) {
+  .productos .producto-versiones,
+  .productos .producto-nuevo {
+    right: 7px;
+    padding: 2px 7px;
+    font-size: 9px;
+    border-width: 1px;
+  }
+
+  .productos .producto-versiones {
+    top: 7px;
+  }
+
+  .productos .producto-nuevo {
+    top: 27px;
+  }
+
+  .productos .producto-img {
+    padding-top: 14px;
+  }
+}
