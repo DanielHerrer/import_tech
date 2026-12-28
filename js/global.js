@@ -409,57 +409,116 @@
     /* ===================================================================
        MODAL diario (Novedades / avisos)
        =================================================================== */
+    // Para cambiar el aviso alcanza con tocar estos datos.
+    const NOVEDADES = {
+        titulo: "Novedades",
+        texto: "¡Ofertas todos los días!",
+        // Aviso anterior: "Estamos teniendo inconvenientes con Instagram" · "Gracias por su comprensión"
+        imgHorizontal: "/img/banner_4_year.jpeg",        // o "/img/banner_error_ig.jpeg"
+        imgVertical: "/img/banner_4_vertical_year.jpeg", // o "/img/banner_error_ig_vertical.png"
+        alt: "Promos y ofertas de fin de año en Import Tech BA. ¡Felices fiestas y próspero año nuevo!",
+        mensajeWpp: "¡Hola! Vi las promos en la web y quería consultar qué productos tienen en promoción."
+    };
+
     const overlay = document.getElementById("overlay");
-    const closeBtn = document.getElementById("closeBtn");
+    const modal = overlay && overlay.querySelector(".modal");
 
-    if (overlay && closeBtn) {
-        const titleModal = document.querySelector(".title-modal");
-        if (titleModal) {
-            titleModal.innerHTML =
-                "<b>Novedades</b> · Ofertas todos los días! 😎😄";
-                // "<b>Estamos teniendo inconvenientes con Instagram</b> · Gracias por su comprensión";
-        }
+    if (overlay && modal) {
+        const yaSeMostroHoy = () => {
+            try { return localStorage.getItem("popupFecha") === new Date().toDateString(); } catch { return false; }
+        };
 
-        const imgModal = document.querySelector(".modal img");
+        const enProductos = /\/productos\.html$/.test(location.pathname);
+        let focoAnterior = null;
 
-        const yaSeMostroHoy = () =>
-            localStorage.getItem("popupFecha") === new Date().toDateString();
+        const armarModal = (rutaImg) => {
+            modal.removeAttribute("aria-label");
+            modal.setAttribute("aria-labelledby", "modal-title");
+            modal.innerHTML = `
+                <div class="modal-encabezado">
+                    <p id="modal-title" class="modal-titulo"><b>${NOVEDADES.titulo}</b><span>${NOVEDADES.texto}</span></p>
+                    <button type="button" class="modal-cerrar" aria-label="Cerrar">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <img class="modal-flyer" src="${rutaImg}" alt="${NOVEDADES.alt}">
+                <div class="modal-acciones">
+                    <a class="modal-btn modal-wpp" href="${IT.urlWhatsApp(NOVEDADES.mensajeWpp)}" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Consultar
+                    </a>
+                    <a class="modal-btn modal-catalogo" href="/html/productos.html">Ver catálogo</a>
+                </div>
+            `;
+
+            modal.querySelector(".modal-cerrar").addEventListener("click", cerrarModal);
+            modal.querySelector(".modal-wpp").addEventListener("click", () => {
+                if (window.gtag) window.gtag("event", "click_whatsapp", { pagina: location.pathname, ubicacion: "modal_novedades" });
+                cerrarModal();
+            });
+            modal.querySelector(".modal-catalogo").addEventListener("click", (e) => {
+                if (enProductos) e.preventDefault(); // ya está en el catálogo
+                cerrarModal();
+            });
+        };
+
+        const alTeclear = (e) => {
+            if (e.key === "Escape") cerrarModal();
+            if (e.key !== "Tab") return;
+            // El foco del teclado no se escapa del modal
+            const focos = [...modal.querySelectorAll("button, a[href]")];
+            const primero = focos[0];
+            const ultimo = focos[focos.length - 1];
+            if (!modal.contains(document.activeElement)) { e.preventDefault(); primero.focus(); }
+            else if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }
+            else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
+        };
 
         const mostrarModal = () => {
-            overlay.style.display = "block";
-            localStorage.setItem("popupFecha", new Date().toDateString());
+            focoAnterior = document.activeElement;
+            overlay.hidden = false;
+            overlay.removeAttribute("aria-hidden");
+            // Frena el scroll del fondo (y compensa el ancho de la barra para que no salte)
+            const barra = window.innerWidth - document.documentElement.clientWidth;
+            document.body.style.paddingRight = barra > 0 ? `${barra}px` : "";
+            document.documentElement.style.overflow = "hidden";
+            void overlay.offsetWidth; // fuerza el reflow para que se vea la animación de entrada
+            overlay.classList.add("visible");
+            document.addEventListener("keydown", alTeclear);
+            modal.querySelector(".modal-cerrar").focus({ preventScroll: true });
+            try { localStorage.setItem("popupFecha", new Date().toDateString()); } catch { /* modo privado */ }
         };
+
+        function cerrarModal() {
+            if (!overlay.classList.contains("visible")) return;
+            overlay.classList.remove("visible");
+            overlay.setAttribute("aria-hidden", "true");
+            document.removeEventListener("keydown", alTeclear);
+            document.documentElement.style.overflow = "";
+            document.body.style.paddingRight = "";
+            if (focoAnterior && focoAnterior.focus) focoAnterior.focus({ preventScroll: true });
+        }
+
+        // Tocar afuera del cuadro también lo cierra
+        overlay.addEventListener("click", (e) => {
+            if (e.target === overlay) cerrarModal();
+        });
 
         // El modal espera a que el visitante responda el aviso de cookies
         if (!yaSeMostroHoy()) cuandoDecida(() => {
-            if (imgModal) {
-                const esCelular =
-                    /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-                    window.innerWidth <= 768;
-                const rutaImg = esCelular
-                    ? "../img/banner_4_vertical_year.jpeg" //"../img/banner_error_ig_vertical.png"
-                    : "../img/banner_4_year.jpeg"; //"../img/banner_error_ig.jpeg"
+            // Pantalla más alta que ancha (celular): flyer vertical. Si no, horizontal.
+            const rutaImg = window.innerHeight > window.innerWidth
+                ? NOVEDADES.imgVertical
+                : NOVEDADES.imgHorizontal;
 
-                // Se precarga la imagen en segundo plano y recién cuando está
-                // completamente cargada se muestra el modal (evita el cuadro vacío).
-                // Si falla la carga, no se muestra y se reintenta en la próxima visita.
-                const precarga = new Image();
-                precarga.onload = () => {
-                    imgModal.src = rutaImg;
-                    mostrarModal();
-                };
-                precarga.src = rutaImg;
-            } else {
+            // Se precarga la imagen en segundo plano y recién cuando está
+            // completamente cargada se muestra el modal (evita el cuadro vacío).
+            // Si falla la carga, no se muestra y se reintenta en la próxima visita.
+            const precarga = new Image();
+            precarga.onload = () => {
+                armarModal(rutaImg);
                 mostrarModal();
-            }
-        });
-
-        closeBtn.addEventListener("click", () => {
-            overlay.style.display = "none";
-        });
-
-        overlay.addEventListener("click", (e) => {
-            if (e.target === overlay) overlay.style.display = "none";
+            };
+            precarga.src = rutaImg;
         });
     }
 })();
