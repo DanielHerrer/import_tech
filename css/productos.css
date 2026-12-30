@@ -190,32 +190,42 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 10px 8px 16px;
+    gap: 10px;
+    margin: 6px 6px 4px;
+    padding: 7px 7px 7px 12px;
     font-size: 0.8rem;
-    color: #6b6b75;
+    color: #6a5a86;
+    background: #f3ebfe;
+    border: 1px solid #e2d2fb;
+    border-radius: 11px;
 }
 
 .marcas-cabecera b {
-    color: #1d1d1f;
+    color: #6a1fd6;
 }
 
-.marcas-cerrar {
+/* X de la cabecera: quita el filtro de la categoría */
+.marcas-quitar {
+    flex: none;
     width: 28px;
     height: 28px;
     display: flex;
     justify-content: center;
     align-items: center;
     font-size: 0.85rem;
-    color: #8a8a94;
-    background: none;
+    color: #7B2EE7;
+    background: #fff;
     border: none;
     border-radius: 50%;
     cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
 }
 
-.marcas-cerrar:hover {
-    background: #f3f1f7;
-    color: #1d1d1f;
+.marcas-quitar:hover,
+.marcas-quitar:focus-visible {
+    outline: none;
+    color: #fff;
+    background: #7B2EE7;
 }
 
 .marcas-lista {
@@ -349,8 +359,15 @@
 }
 
 .marcas-pop.hoja .marcas-cabecera {
-    padding: 10px 14px 10px 20px;
-    font-size: 0.9rem;
+    margin: 10px 10px 6px;
+    padding: 7px 8px 7px 14px;
+    font-size: 0.95rem;
+}
+
+.marcas-pop.hoja .marcas-quitar {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
 }
 
 .marcas-pop.hoja .marcas-lista {

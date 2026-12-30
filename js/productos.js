@@ -413,6 +413,16 @@
         dom.porPagina.value = String(estado.porPagina);
     }
 
+    // Cambia de categoría ("" = Todos) y limpia la marca elegida
+    function elegirCategoria(valor) {
+        menuMarcas.cerrar(false);
+        estado.categoria = valor;
+        estado.marca = "";
+        estado.paginaActual = 1;
+        marcarChipActiva();
+        aplicarFiltros();
+    }
+
     /* ----------------------------- Eventos --------------------------- */
     function conectarEventos() {
         dom.form.addEventListener("submit", (e) => e.preventDefault());
@@ -444,12 +454,7 @@
                     menuMarcas.alternar(chip);
                     return;
                 }
-                menuMarcas.cerrar(false);
-                estado.categoria = chip.value;
-                estado.marca = "";
-                estado.paginaActual = 1;
-                marcarChipActiva();
-                aplicarFiltros();
+                elegirCategoria(chip.value);
             });
         });
 
@@ -521,6 +526,7 @@
         let capa = null;
         let lista = null;
         let titulo = null;
+        let quitar = null;
         let chipActual = null;
         const esCelular = () => window.matchMedia("(max-width: 575px)").matches;
 
@@ -538,12 +544,18 @@
             pop.innerHTML = `
                 <div class="marcas-cabecera">
                     <span class="marcas-titulo"></span>
-                    <button type="button" class="marcas-cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                    <button type="button" class="marcas-quitar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
                 </div>
                 <div class="marcas-lista" role="listbox"></div>`;
             titulo = pop.querySelector(".marcas-titulo");
             lista = pop.querySelector(".marcas-lista");
-            pop.querySelector(".marcas-cerrar").addEventListener("click", () => cerrar());
+            // La X quita el filtro de la categoría y vuelve a "Todos"
+            // (para cerrar sin quitarlo: tocar afuera, el chip o Esc)
+            quitar = pop.querySelector(".marcas-quitar");
+            quitar.addEventListener("click", () => {
+                elegirCategoria("");
+                [...dom.chips].find((chip) => !chip.value)?.focus({ preventScroll: true });
+            });
 
             // Flechas ↑ ↓ entre opciones, Esc cierra
             pop.addEventListener("keydown", (e) => {
@@ -592,6 +604,8 @@
             const b = document.createElement("b");
             b.textContent = categoria;
             titulo.appendChild(b);
+            quitar.title = `Quitar filtro ${categoria}`;
+            quitar.setAttribute("aria-label", `Quitar filtro ${categoria}`);
 
             lista.innerHTML = "";
             lista.appendChild(opcion("", "Todas las marcas", total, !estado.marca));
