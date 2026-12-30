@@ -86,11 +86,18 @@ const IT = (() => {
         return 4;                   // Celular
     };
 
+    // Los monitores vienen cargados como "Ordenador" en el JSON: acá pasan a su
+    // propia categoría. Se reconocen porque el nombre empieza con "Monitor".
+    const separarMonitores = (p) =>
+        p.categoria === "Ordenador" && /^monitor\b/i.test((p.nombre || "").trim())
+            ? { ...p, categoria: "Monitor" }
+            : p;
+
     // Descarga el catálogo (una sola vez por página).
     const cargarCatalogo = async () => {
         const resp = await fetch(RUTA_JSON);
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        return resp.json();
+        return (await resp.json()).map(separarMonitores);
     };
 
     // Imagen principal de un producto: la primera de sus (hasta 4) fotos,

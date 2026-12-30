@@ -42,6 +42,7 @@
         { palabras: ["parlante", "bocina", "speaker", "altavoz"], incluye: ["jbl", "homepod", "echo"] },
         { palabras: ["celular", "telefono", "smartphone", "movil"], incluye: ["iphone", "motorola", "moto", "redmi", "poco"], categoria: "Celular" },
         { palabras: ["notebook", "laptop", "computadora", "computador", "ordenador"], incluye: ["macbook", "imac", "mac"], categoria: "Ordenador" },
+        { palabras: ["monitor"], categoria: "Monitor" },
         { palabras: ["tablet", "tableta", "lector"], incluye: ["ipad", "pad", "kindle"], categoria: "Tablet" },
         { palabras: ["consola", "videojuego", "juego", "gamer", "gaming"], incluye: ["playstation", "ps5", "xbox", "nintendo", "joystick", "joy-con"], categoria: "Videojuegos" },
         { palabras: ["joystick", "gamepad"], incluye: ["joy-con"] },
@@ -354,6 +355,7 @@
         renderRangoInfo(total, desde + 1, Math.min(hasta, total));
         renderPaginacion(totalPaginas);
         actualizarChipMarca();
+        centrarChipActiva();
         sincronizarURL();
     }
 
@@ -375,16 +377,18 @@
     }
 
     function marcarChipActiva() {
-        let activa = null;
         dom.chips.forEach((chip) => {
             const es = chip.value === estado.categoria;
             chip.classList.toggle("activa", es);
             chip.setAttribute("aria-pressed", es ? "true" : "false");
-            if (es) activa = chip;
         });
+    }
 
-        // En celular los chips van en una fila deslizable: centrar la activa
-        // (solo mueve la fila horizontalmente, nunca la página)
+    // En celular los chips van en una fila deslizable: centrar la activa
+    // (solo mueve la fila horizontalmente, nunca la página). Se llama después
+    // de ponerle la marca, porque con ella el chip es más ancho.
+    function centrarChipActiva() {
+        const activa = [...dom.chips].find((chip) => chip.value === estado.categoria);
         const pista = activa && activa.parentElement;
         if (pista && pista.scrollWidth > pista.clientWidth) {
             const destino = activa.offsetLeft - (pista.clientWidth - activa.offsetWidth) / 2;
