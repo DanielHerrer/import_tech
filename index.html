@@ -67,8 +67,6 @@
     <!-- CSS -->
     <link rel="stylesheet" href="/css/global.css?v=14">
     <link rel="stylesheet" href="/css/index.css?v=26">
-    <!-- Decoración navideña (quitar después de las fiestas, junto con js/navidad.js) -->
-    <link rel="stylesheet" href="/css/navidad.css?v=12">
 
     <!-- Icons / fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -147,17 +145,18 @@
         </a>
     </div>
 
-    <!-- Banner Novedades -->
-    <div class="sub">
-        <!-- El número lo corrige global.js con IT.WHATSAPP; el mensaje va en ?text= -->
+    <!-- Banner Novedades (OCULTO). Para volver a mostrarlo: borrar la palabra "hidden" de la línea
+         de abajo y cambiar la imagen, los textos y el mensaje de WhatsApp (va en ?text=). -->
+    <div class="sub" hidden>
+        <!-- El número lo corrige global.js con IT.WHATSAPP -->
         <a class="sub-a"
-            href="https://wa.me/5491162817467?text=%C2%A1Hola!%20Vi%20las%20promos%20de%20fin%20de%20a%C3%B1o%20en%20la%20web%20y%20quer%C3%ADa%20consultar%20qu%C3%A9%20productos%20tienen%20en%20promoci%C3%B3n."
+            href="https://wa.me/5491162817467?text=%C2%A1Hola!%20Vi%20el%20aviso%20en%20la%20web%20y%20quer%C3%ADa%20hacer%20una%20consulta."
             target="_blank" rel="noopener noreferrer"
-            aria-label="Consultar por WhatsApp sobre las promos de fin de año">
-            <img src="./img/banner_iphone_navidad.png" alt="Promos de fin de año en Import Tech BA">
+            aria-label="Consultar por WhatsApp">
+            <img src="./img/banner_iphone.png" alt="Novedades en Import Tech BA" loading="lazy">
             <div class="sub-text">
-                <span class="sub-titulo">Llegaron las <span class="sub-resaltado">promos de fin de año</span></span>
-                <span class="sub-cta">¡No te las pierdas! <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                <span class="sub-titulo">Título del aviso <span class="sub-resaltado">texto destacado</span></span>
+                <span class="sub-cta">Consultanos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
             </div>
         </a>
     </div>
@@ -438,8 +437,6 @@
     <script src="./js/config.js?v=12"></script>
     <script src="./js/global.js?v=15"></script>
     <script src="./js/index.js?v=14"></script>
-    <!-- Decoración navideña (quitar después de las fiestas, junto con css/navidad.css) -->
-    <script src="./js/navidad.js?v=10"></script>
 </body>
 
 </html>

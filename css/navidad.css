@@ -1,8 +1,9 @@
 /* =====================================================================
    navidad.css — Guirnaldas navideñas fijas a los costados (index, productos y contacto)
 
-   Para quitarlas después de las fiestas: borrar en index.html, html/productos.html y html/contacto.html el <link>
-   a este archivo y el <script> de js/navidad.js.
+   Hoy no se usan: ninguna página carga este archivo.
+   Para volver a ponerlas: agregar en index.html, html/productos.html y html/contacto.html
+   el <link> a este archivo y el <script> de js/navidad.js.
    ===================================================================== */
 
 /* Ancho de la guirnalda, disponible en toda la página */
